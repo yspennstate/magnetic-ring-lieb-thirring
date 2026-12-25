@@ -1,0 +1,704 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A Sharp Critical Lieb-Thirring Inequality with a Winding Correction on a Magnetic Ring},
+  pdfauthor={Yitzchak Shmalo}
+}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{A sharp critical Lieb--Thirring inequality\\ with a winding correction on a magnetic ring}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+For one-dimensional Schr\"odinger operators on a magnetic ring of circumference $L>0$ at any nonintegral flux $a\notin\Z$ ($\theta=2\pi\dist(a,\Z)\in(0,\pi]$, $c=\cos\theta$), we prove the sharp critical half-moment Lieb--Thirring constant $\sum_j\kappa_j\le\frac{1}{2}k(a)M$ ($k(a)=1$ for $c\le 0$, $k(a)=1/\sin\theta$ for $c>0$) with complete rigidity for all positive finite real symmetric matrix measures of any size $r$. Throughout $-1\le c\le 2/3$ (and for complex Hermitian matrix measures at half flux $c=-1$), we prove the exact winding-corrected bound $\sum_j W_c(\kappa_j)\le M$, classify all equality cases, establish sharp fixed-mass envelopes and trace concentration for $c\le 0$, and obtain the sharp $N$-level energy ceiling. For $c>2/3$, the full winding bound holds whenever $L\kappa_1\le 11/2$ and at arbitrary depth on $\le 3$ sites or any closed semicircle, while the $(1\pm c)/2$-averaged Fourier representation loses positivity past $c=2/3$ and an ordered-sum increment can turn negative on ten sites. We add numerical checks and a rotating ${}^6\mathrm{Li}$ optical-ring spectroscopy forecast.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 35P15; Secondary 81Q10, 47A75, 81V70.\\
+\textbf{Keywords:} Lieb--Thirring inequality, magnetic ring, twisted Laplacian, matrix measures, sharp constants, Birman--Schwinger operator, cold-atom ring spectroscopy.
+
+\section{Introduction, magnetic-ring model, and main results}\label{sec:intro}
+
+\subsection{Twisted quadratic form and negative spectrum}\label{sec:model}
+\leavevmode\phantomsection\label{nt:ring}Measure arc length along a ring $\T_L:=\R/L\Z$ of circumference $L>0$. In units $\hbar^2/(2m)=1$, fix a nonintegral magnetic flux $a\in\R\setminus\Z$ with boundary multiplier $z:=e^{2\pi i a}\neq 1$, flux distance angle $\theta:=2\pi\dist(a,\Z)\in(0,\pi]$, and cosine $c:=\cos\theta\in[-1,1)$. Multiplication by $e^{i\int A}$ gauges a periodic covariant derivative $\partial_x+iA$ with $\int_0^L A\,dx=2\pi a$ to the twisted boundary condition $u(L)=zu(0)$ on $H^1([0,L];\C^r)$.
+
+\leavevmode\phantomsection\label{nt:meas}Let $\mu$ be a finite positive Hermitian $r\times r$ matrix-valued Borel measure on $\T_L$ of total trace mass $M:=\tr\mu(\T_L)<\infty$ (selecting one representative of the seam). Consider the quadratic form
+\begin{equation}\label{eq:form}
+Q[u] := \int_0^L |u'(x)|^2\,dx - \int_{\T_L} u(x)^*\,d\mu(x)\,u(x)
+\end{equation}
+on twisted $H^1(\T_L;\C^r)$. As verified in \cref{sec:halfqtr}, $Q$ is closed, semibounded below, and has discrete spectrum with finitely many strictly negative eigenvalues, written \leavevmode\phantomsection\label{nt:kappaj}as $E_j=-\kappa_j^2$ with $\kappa_1\ge\kappa_2\ge\cdots\ge\kappa_N>0$ counted with multiplicity. Define the winding-corrected spectral weight and the sharp one-state flux constant by
+\begin{equation}\label{eq:Wc_def}
+W_c(t) := \frac{2t(\cosh(Lt)-c)}{\sinh(Lt)},\qquad W_c(0):=\frac{2(1-c)}{L},\qquad
+k(a) := \begin{cases} 1, & c\le 0,\\ 1/\sin\theta, & c>0. \end{cases}
+\end{equation}
+At half flux ($z=-1, c=-1$) and quarter flux ($z=\pm i, c=0$), $W_c(t)$ reduces to \leavevmode\phantomsection\label{nt:wb}$w_b(t):=2t\coth(bt)$ ($w_b(0)=2/b$) with $b=L/2$ and $b=L$, respectively. Since $W_c(t)=1/G_t(0)$ is strictly increasing on $[0,\infty)$ for every $a\notin\Z$ (by the positive mode sum of $G_t(0)$ in~\eqref{eq:Green}), define the thresholded inverse \leavevmode\phantomsection\label{nt:Kb}$K_b(s)$ (and $K_c(s)$) to equal $0$ for $0\le s\le w_b(0)$ (resp.\ $W_c(0)$) and the unique positive solution of $w_b(K_b(s))=s$ (resp.\ $W_c(K_c(s))=s$) above threshold.
+
+\subsection{Main theorems}\label{sec:mainthms}
+We begin with the special boundary phases (half flux and quarter flux), where the proof admits a direct multiplicative Fourier comparison for arbitrary complex matrices at half flux.
+
+\begin{theorem}[Half-flux and quarter-flux winding inequality]\label{thm:halfqtr}
+Take either of the following two settings on a ring of circumference $L>0$:
+\begin{enumerate}
+\item Half flux ($z=-1$), arbitrary finite positive Hermitian matrix measure $\mu$, and $b=L/2$.
+\item Quarter flux ($z=\pm i$), real symmetric positive finite matrix measure $\mu$ (in a fixed orthonormal basis, including all scalar measures), and $b=L$.
+\end{enumerate}
+Then the strictly negative eigenvalues $-\kappa_j^2$ satisfy
+\begin{equation}\label{eq:thm1}
+\sum_{j=1}^N w_b(\kappa_j) \le M,\qquad w_b(t)=2t\coth(bt),\quad w_b(0)=2/b.
+\end{equation}
+In particular, $N<bM/2$ whenever $M>0$. For scalar measures with $M>0$, equality in~\eqref{eq:thm1} holds if and only if $\mu$ is a single point atom or, at half flux, a pair of antipodal point atoms, with every atomic mass strictly exceeding $2/b$. The optimal constant for $\sum_j\kappa_j\le C M$ is $1/2$ in both cases, with strict inequality at every $M>0$.
+\end{theorem}
+
+\begin{theorem}[Sharp fixed-mass envelopes and level-count momentum bound]\label{thm:envelope}
+Under the hypotheses of \cref{thm:halfqtr}, at prescribed trace mass $M>0$ and for every exponent $\gamma\ge 1/2$,
+\begin{equation}\label{eq:thm2}
+\max_{\tr\mu(\T_L)=M}\sum_{j=1}^N |E_j|^\gamma = K_b(M)^{2\gamma}.
+\end{equation}
+For $M>2/b$, the maximizers are precisely single rank-one point masses; the same supremum holds over smooth positive matrix potentials without attainment above threshold. Recording the number of strictly negative levels $N\ge 1$ sharpens the half-moment bound to
+\begin{equation}\label{eq:Nlevel_mom}
+\sum_{j=1}^N \kappa_j \le N K_b(M/N).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Quantitative trace concentration]\label{cor:conc}
+Under the hypotheses of \cref{thm:halfqtr}, let $M>2/b$ and \leavevmode\phantomsection\label{nt:Sconc}$S:=\sum_{j=1}^N\kappa_j>2K_b(M/2)$. Then $N=1$, and there exists a point $x_0\in\T_L$ such that for every $0<d\le L/2$,
+\begin{equation}\label{eq:conc}
+\frac{\tr\mu(\{x\in\T_L : \dist(x,x_0)\ge d\})}{M} \le \frac{1-[w_b(S)/M]^2}{1-|G_S(d)/G_S(0)|^2},
+\end{equation}
+where $G_S$ is the free twisted Green function~\eqref{eq:Green} and $\dist$ is shortest arc length. In particular, every maximizing sequence for~\eqref{eq:thm2} concentrates in trace at a single point after rotation.
+\end{corollary}
+
+Next we extend the exact winding weight $W_c$ across the continuous flux interval $-1\le c\le 2/3$ and determine the sharp linear half-moment constant for every nonintegral flux and every real symmetric matrix size.
+
+\begin{theorem}[Continuous family of sharp winding weights]\label{thm:allwc}
+Let $\mu$ be a finite positive real symmetric matrix measure on $\T_L$ (in a common orthonormal basis), and assume $-1\le c=\cos\theta\le 2/3$ (equivalently $\dist(a,\Z)\in[\arccos(2/3)/(2\pi),1/2]$). Then
+\begin{equation}\label{eq:Wc_bound}
+\sum_{j=1}^N W_c(\kappa_j) \le M.
+\end{equation}
+The weight $W_c$ is pointwise optimal at every positive momentum. For $M>0$, equality holds if and only if $\mu$ consists of finitely many positive matrix atoms whose nonzero eigenvalues all exceed $W_c(0)$ and whose ranges at distinct sites are mutually orthogonal, except that antipodal ranges may overlap when $c=-1$. For $c\le 0$, \cref{thm:envelope} and \cref{cor:conc} hold verbatim with $W_c$ and $K_c$ in place of $w_b$ and $K_b$. Throughout $-1\le c\le 2/3$, if there are exactly $N\ge 1$ strictly negative levels, then
+\begin{equation}\label{eq:energy_Nc}
+\sum_{j=1}^N \kappa_j^2 \le K_c\bigl(M-(N-1)W_c(0)\bigr)^2,
+\end{equation}
+which is strict for $N>1$ and is the exact supremum whenever $M>NW_c(0)$ and either $r\ge N$ or $(c=-1,N=2)$.
+\end{theorem}
+
+\begin{theorem}[Sharp half-moment constant for all nonintegral fluxes and real matrix sizes]\label{thm:allflux}
+Let $\mu$ be a finite positive real symmetric matrix measure of arbitrary finite size $r$ on $\T_L$, and let $a\in\R\setminus\Z$ be any nonintegral flux. Then
+\begin{equation}\label{eq:allflux}
+\sum_{j=1}^N \kappa_j \le \tfrac{1}{2}k(a)M,
+\end{equation}
+with $k(a)$ as in~\eqref{eq:Wc_def}. This constant is sharp for every $r\ge 1$, including over smooth potentials. At $M>0$, equality holds if and only if $0<\theta<\pi/2$ and
+\[
+\mu = 2t_*\sin\theta \sum_{x\in X} P_x\,\delta_x,\qquad Lt_*:=\operatorname{arcosh}(1/c),
+\]
+where $X\subset\T_L$ is a nonempty finite set and $\{P_x\}_{x\in X}$ are nonzero real orthogonal projections with mutually orthogonal ranges. More precisely, setting \leavevmode\phantomsection\label{nt:sjoin}$s_0:=11/2$, for $0<\theta<\pi/3$ one has
+\begin{equation}\label{eq:join_bound}
+\sum_{L\kappa_j\le s_0} W_c(\kappa_j) + \frac{87}{50}\sum_{L\kappa_j>s_0}\kappa_j \le M,
+\end{equation}
+so~\eqref{eq:Wc_bound} (with its equality rule) and~\eqref{eq:energy_Nc} hold whenever $L\kappa_1\le 11/2$ (in particular whenever $M\le W_c(11/(2L))$).
+\end{theorem}
+
+At small flux ($c>2/3$) and arbitrary binding depths $L\kappa_j>11/2$, the Fourier representation of \cref{thm:allwc} loses positivity (\cref{prop:obstruction}). Introducing a Lindblad-type differential generator yields full-spectrum validity at arbitrary depth on three-point supports and on any closed semicircle.
+
+\begin{theorem}[Arbitrary depths on at most three sites]\label{thm:threesite}
+Let $\mu$ be a finite positive real symmetric matrix measure supported on at most three points of $\T_L$. Then~\eqref{eq:Wc_bound}, its equality rule from \cref{thm:allwc}, and the fixed-count energy inequality~\eqref{eq:energy_Nc} (strict for $N>1$) hold at every nonintegral flux $a\notin\Z$, with no restriction on depth, spacing, ranks, or channel count. For $c>2/3$, the ordered eigenvalue sums on $L\kappa\ge 11/2$ decrease weakly even for complex Hermitian masses on three sites.
+\end{theorem}
+
+\begin{theorem}[Arbitrary depths on any closed semicircle]\label{thm:semicircle}
+All conclusions of \cref{thm:threesite} hold for every finite positive real symmetric matrix measure supported on a closed semicircle of $\T_L$ (including smooth wells of arbitrary depth). For $c>2/3$, the ordered-sum monotonicity on $L\kappa\ge 11/2$ again holds for complex Hermitian measures.
+\end{theorem}
+
+\subsection{Relation to prior work}\label{sec:prior}
+On the real line $\R$, Hundertmark, Lieb, and Thomas~\cite[Theorems~1, 2, 5 and Lemma~4]{HLT98} proved the sharp critical half-moment bound $\sum_j\kappa_j\le \frac{1}{2}\int V$ (and single-atom rigidity) via ordered partial eigenvalue sums of normalized Birman--Schwinger operators; Hundertmark, Laptev, and Weidl~\cite[Theorem~3.1, Lemmas~3.3--3.4]{HLW00} developed matrix extensions and dominating-kernel comparisons. Recent Euclidean advances include Frank, Hundertmark, Jex, and Nam~\cite{FHJN21} at $\gamma=1$, Read and Schulz~\cite{RS26} on $\R$ at $\gamma=1$, Frank and Ivanisvili~\cite{FI26} in $d=2$ at small exponents, and Peteranderl~\cite{Pet26} for $d\ge 3$.
+
+On a fixed magnetic ring $\T_L$ with nonintegral flux, Galunov and Oleinik~\cite{GO94} and Ilyin, Laptev, Loss, and Zelik~\cite[Theorem~3.1, eqs.~(3.4)--(3.5)]{ILLZ15} determined the sharp sup-norm ($p=\infty$) interpolation constant $k(a)$ of~\eqref{eq:Wc_def}, which fixes the one-state threshold $\kappa_1\le\frac{1}{2}k(a)M$ (for sharp $L^p$ magnetic-ring interpolation bounds at $p>2$, see Dolbeault, Esteban, Laptev, and Loss~\cite[Theorem~II.1, Corollary~II.2]{DELL18}). Laptev, Read, and Schimmer~\cite[Lemma~10]{LRS22} proved a scalar magnetic-circle half-moment inequality with an explicit non-sharp angular constant exceeding $4$ even at half flux (without a winding remainder). Higher moments ($\gamma\ge 1$) on magnetic tori were treated by Ilyin and Laptev~\cite[Theorems~1.1, 3.1, 3.2]{IL23}, while Frank, Gontier, and Lewin~\cite{FGL21} studied Bloch-averaged periodic trace-per-volume bounds (leaving individual fixed twists open). Compare also Laptev and Schimmer~\cite{LS21} for a nonlinear sharp weight on functional difference operators and Safronov~\cite{Saf25} for discrete half-line point measures.
+
+The present paper adapts the Birman--Schwinger ordered-sum monotonicity method of~\cite{HLT98,HLW00} via periodic and reflected Fourier multipliers to determine the exact sharp constant $\frac{1}{2}k(a)$ across all nonintegral fluxes and all finite real symmetric matrix sizes (\cref{thm:allflux}), upgrades the linear bound to the sharp nonlinear winding-corrected cost $W_c(\kappa_j)$ throughout $-1\le c\le 2/3$ (\cref{thm:allwc}) and at arbitrary depth on three sites or any closed semicircle (\cref{thm:threesite,thm:semicircle}), and identifies the exact positivity boundary $c=2/3$ of the $(1\pm c)/2$-averaged Fourier representation (\cref{prop:obstruction}) together with the existence of a ten-site negative telescoping increment near zero flux (\cref{prop:reversal}, illustrated numerically in \cref{sec:num_checks}). For cold-atom ring and double-well platforms motivating \cref{sec:optics}, see Cai et al.~\cite{Cai22}, Murmann et al.~\cite{Murmann15}, and Lebrat et al.~\cite{Lebrat19}.
+
+\section{Half-flux and quarter-flux proofs, matrix rigidity, and energy bounds}\label{sec:halfqtr}
+
+\subsection{Birman--Schwinger reduction and proofs of Theorems~\ref{thm:halfqtr}--\ref{thm:envelope} and Corollary~\ref{cor:conc}}\label{sec:bs_half}
+
+\begin{proof}[Proof of \cref{thm:halfqtr} and \cref{thm:envelope}]
+\leavevmode\phantomsection\label{nt:nuW}Write $\nu:=\tr\mu$ and $d\mu=W\,d\nu$. Positivity of $\mu$ makes every matrix entry absolutely continuous with respect to $\nu$, and testing a countable dense set of vectors gives $0\le W(x)\le I_r$ with $\tr W(x)=1$ for $\nu$-a.e.\ $x$. Set $\mathcal{H}:=L^2(\T_L,d\nu;\C^r)$ and $Ju:=W^{1/2}u$. If $M=0$, the form is free and all assertions are trivial; assume $M>0$.
+
+Integrating $\frac{d}{dx}|u|^2$ from a point where $|u|^2\le L^{-1}\|u\|_2^2$, and integrating $u'$, yield
+\[
+\|u\|_\infty^2 \le L^{-1}\|u\|_2^2 + 2\|u\|_2\|u'\|_2,\qquad |u(x)-u(y)| \le |x-y|^{1/2}\|u'\|_2.
+\]
+Hence $\|Ju\|^2\le M\|u\|_\infty^2$ is infinitesimally form-bounded relative to $\int|u'|^2$, so $Q$ is closed and semibounded below. Equicontinuity gives precompactness of form-bounded sets in $C(\T_L;\C^r)$, making both the inclusion into $L^2(\T_L;\C^r)$ and $J$ compact; thus the shifted resolvent is compact self-adjoint and $Q$ has discrete spectrum with finitely many strictly negative levels. By the min--max principle, the number of eigenvalues below $-t^2$ ($t\ge 0$) equals the maximum dimension of a subspace on which $Q[u]+t^2\|u\|_2^2<0$.
+
+\leavevmode\phantomsection\label{nt:DzBt}Let $D_z$ be the free twisted Laplacian with orthonormal eigenbasis $L^{-1/2}e^{ip_n x}e_\ell$ ($p_n:=2\pi(n+a)/L$, $n\in\Z$). Since $a\notin\Z$, $D_z$ has a positive spectral gap at zero. For $t\ge 0$, $B_t:=J(D_z+t^2)^{-1/2}:\,L^2\to\mathcal{H}$ is compact, and $f\mapsto u=(D_z+t^2)^{-1/2}f$ bijects onto the form domain with $Q[u]+t^2\|u\|_2^2=\|f\|_2^2-\|B_t f\|_{\mathcal{H}}^2$. Thus the number of eigenvalues of $Q$ strictly below $-t^2$ equals the number of eigenvalues of $B_t B_t^*$ strictly above $1$, with identical multiplicity at $-t^2$ and $1$.
+
+\leavevmode\phantomsection\label{nt:Green}The free Green function $G_t(d):=L^{-1}\sum_{n\in\Z}e^{ip_n d}/(p_n^2+t^2)$ converges absolutely and has closed form on $0\le d\le L$ (for $t>0$, extending continuously to $t=0$ and by $G_t(-d)=\overline{G_t(d)}$):
+\begin{equation}\label{eq:Green}
+G_t(d) = G_t(0)\,\frac{\sinh(t(L-d))+z\sinh(td)}{\sinh(tL)},\qquad G_t(0) = \frac{\sinh(tL)}{2t(\cosh(tL)-\operatorname{Re}z)}.
+\end{equation}
+Indeed, the right-hand side solves $-G''+t^2 G=0$ on $(0,L)$, satisfies $G(L)=zG(0)$, and has derivative jump $G'(0+)-\bar{z}G'(L-)=-1$, matching the Fourier series by integration by parts (\cref{fig:ring_green}). The operator $B_t B_t^*$ on $\mathcal{H}$ has integral kernel $W(x)^{1/2}G_t(x-y)W(y)^{1/2}$ against $d\nu$ and trace $\Tr(B_t B_t^*)=M G_t(0)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ring_green.pdf}
+\caption{\textbf{(a)} Normalized twisted Green modulus $|G_t(d)/G_t(0)|$ of~\eqref{eq:Green} at $Lt=3$ across fluxes $c=\cos\theta\in\{-1,0,2/3,0.90\}$; only half flux ($c=-1$) vanishes at the antipode $d=L/2$. \textbf{(b)} Exact winding weights $LW_c(u/L)$ versus the Euclidean line weight $2u$; for $c>0$, $W_c$ drops below $2u$ and meets the sharp tangent $2u\sin\theta$ uniquely at $Lt_*=\operatorname{arcosh}(1/c)$.}
+\label{fig:ring_green}
+\end{figure}
+
+\emph{Half-flux positive Fourier multiplier.} Take $z=-1$ and $b=L/2$. \leavevmode\phantomsection\label{nt:Tt}Define the normalized trace-$M$ operator $T_t:=B_t B_t^*/G_t(0)$. By~\eqref{eq:Green}, $1/G_t(0)=w_b(t)$ and the normalized scalar kernel on $[0,L]$ is $\sinh(t(b-d))/\sinh(tb)$. For $t>s>0$, its ratio to the kernel at $s$ extends through $d=b$ to the smooth even $L$-periodic function
+\[
+R_{\mathrm{hf}}(d) := \frac{\sinh(sb)}{\sinh(tb)}\frac{\sinh(t(b-d))}{\sinh(s(b-d))},\qquad 0\le d\le L.
+\]
+For $y>0$, $h_{\mathrm{hf}}(y):=\sinh(ty)/\sinh(sy)$ has logarithmic derivative $t\coth(ty)-s\coth(sy)>0$ (since $(\sinh v\cosh v-v)'=2\sinh^2 v>0$) and derivative of logarithmic derivative $s^2/\sinh^2(sy)-t^2/\sinh^2(ty)>0$ (since $\sinh v/v$ increases), so $h_{\mathrm{hf}}''>0$. Hence $R_{\mathrm{hf}}'(b)=0$ and $R_{\mathrm{hf}}''(d)>0$ on $(0,b)$. For $q=2\pi n/L\neq 0$, two integrations by parts give
+\[
+c_n := \frac{1}{b}\int_0^b R_{\mathrm{hf}}(d)\cos(qd)\,dd = \frac{1}{bq^2}\int_0^b R_{\mathrm{hf}}''(d)(1-\cos(qd))\,dd > 0,
+\]
+and $c_0>0$. Thus $\sum_{n\in\Z} c_n=R_{\mathrm{hf}}(0)=1$ with absolute convergence. Letting \leavevmode\phantomsection\label{nt:Un}$U_n$ multiply by $e^{2\pi i n x/L}$ on $\mathcal{H}$, kernel multiplication gives the trace-norm convergent identity
+\begin{equation}\label{eq:convex_hf}
+T_t = \sum_{n\in\Z} c_n U_n T_s U_n^*.
+\end{equation}
+\leavevmode\phantomsection\label{nt:Sj}For a positive compact operator $T$, let $S_j(T):=\sum_{i=1}^j\lambda_i(T)=\max\{\Tr(PT):P=P^*=P^2,\,\rank P=j\}$ (with unique maximizer whenever $\lambda_j(T)>\lambda_{j+1}(T)$). Identity~\eqref{eq:convex_hf} gives $S_j(T_t)\le S_j(T_s)$ for all $t>s>0$ and $j\ge 1$. Since $\lambda_j(T_{\kappa_j})=w_b(\kappa_j)$ at every crossing (including ties), telescoping for $N>0$ yields the exact nonnegative deficit
+\begin{equation}\label{eq:telescope}
+M - \sum_{j=1}^N w_b(\kappa_j) = \bigl(M - S_N(T_{\kappa_N})\bigr) + \sum_{j=1}^{N-1}\bigl[S_j(T_{\kappa_{j+1}}) - S_j(T_{\kappa_j})\bigr] \ge 0.
+\end{equation}
+This proves~\eqref{eq:thm1} at half flux; since $w_b(t)>2t$ and $w_b(t)>2/b$ for $t>0$, $N<bM/2$ and $\sum\kappa_j<M/2$ follow strictly for $M>0$.
+
+\emph{Scalar rigidity at half flux.} Assume $M>0$ and equality holds in~\eqref{eq:thm1}. Then $N>0$ and $\rank(T_{\kappa_N})=N$. For a scalar measure, $\ker(T_t)=\{0\}$ because $\langle f,T_t f\rangle=0$ forces every Fourier coefficient of the finite measure $e^{-2\pi i a x/L}f\,d\nu$ to vanish, hence $f=0$ in $L^2(d\nu)$. Thus $\dim L^2(d\nu)=N$, so $\supp\nu$ has exactly $N$ points. Across each strict drop $\kappa_j>\kappa_{j+1}$, both $T_{\kappa_j}$ and $T_{\kappa_{j+1}}$ have a spectral gap after index $j$; equality in~\eqref{eq:convex_hf} forces the unique top-$j$ projection $P$ of $T_{\kappa_j}$ to maximize $\Tr(P U_n T_{\kappa_{j+1}} U_n^*)$ for every $n$ (since $c_n>0$), so $n=0,1$ implies $P$ coincides with the top-$j$ projection of $T_{\kappa_{j+1}}$ and commutes with $U_1$. Distinct atoms have distinct phases under $U_1$, so $P$ selects a subset of atoms and reduces $T_{\kappa_{j+1}}$, forcing cross entries between the subset and its complement to vanish; by~\eqref{eq:Green}, $G_t(d)=0$ on $(0,L)$ only at $d=b$, allowing at most two antipodal atoms. If all $\kappa_j$ coincide, $T_{\kappa_N}$ is scalar on $\C^N$, again forcing every distinct pair to be antipodal. Conversely, one atom or two antipodal atoms of masses $>2/b$ diagonalize $T_t$ and attain equality.
+
+\emph{Quarter flux ($z=\pm i$, $b=L$).} Repeat a real symmetric measure $\mu$ twice on the antiperiodic ring of length $2L$ (mass $2M$). Translation by $L$ is unitary with square $-I$, splitting the space orthogonally into its $+i$ and $-i$ eigenspaces (projections $(I\mp i\tau_L)/2$), which identify unitarily (up to $1/\sqrt{2}$) with the two quarter-flux problems $z=\pm i$. Complex conjugation exchanges these two spaces for real symmetric $\mu$, so each negative eigenvalue occurs twice in the doubled spectrum. Dividing~\eqref{eq:thm1} on the doubled ring by $2$ yields~\eqref{eq:thm1} with $b=L$. Scalar equality forces the doubled measure to be one antipodal pair, i.e.\ a single atom on $\T_L$ of mass $>2/L$.
+
+\emph{Sharp envelopes (\cref{thm:envelope}).} In both cases, $w_b$ increases strictly from $2/b$ to $\infty$ and $w_b''(t)=4b\csch^2(bt)(bt\coth(bt)-1)>0$. Jensen's inequality gives $N w_b(N^{-1}\sum\kappa_j)\le\sum w_b(\kappa_j)\le M$, proving~\eqref{eq:Nlevel_mom}. For $N>1$ and $t>0$, $N w_b(t)>w_b(Nt)$ (since $\coth$ strictly decreases), so $\sum\kappa_j<K_b(M)$, and for $p=2\gamma\ge 1$, $\sum\kappa_j^p\le(\sum\kappa_j)^p<K_b(M)^p$. Thus only $N=1$ can maximize above threshold. At $N=1$ with $t=K_b(M)>0$, $1/G_t(0)=w_b(t)$ gives $\lambda_1(T_t)=M=\Tr(T_t)$, so $\rank(T_t)=1$. Since $\ker(T_t)^\perp$ contains every $e^{ip_n x}W^{1/2}e_\ell$, multiplying by $e^{2\pi i x/L}$ forces support at a single point with rank-one matrix mass. Conversely, such a rank-one atom attains~\eqref{eq:thm2}; approximating it by smooth nonnegative kernels with the same normalized ground trial function achieves the same supremum over smooth potentials without attainment above threshold. Letting $M\to\infty$ gives $K_b(M)/M\to 1/2$, proving optimality of $1/2$ in \cref{thm:halfqtr}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:conc}]
+If $N\ge 2$, monotonicity of $\coth$ yields $N w_b(S/N)=2S\coth(bS/N)\ge 2w_b(S/2)$, contradicting~\eqref{eq:Nlevel_mom} and $S>2K_b(M/2)$. Thus $N=1$ and $\lambda_1(T_S)=w_b(S)$. Parseval's identity and $0\le W\le I_r$ give
+\begin{align*}
+w_b(S)^2 \le \Tr(T_S^2) &= \iint |G_S(x-y)/G_S(0)|^2\tr(W(x)W(y))\,d\nu(x)\,d\nu(y)\\
+&\le \iint |G_S(x-y)/G_S(0)|^2\,d\nu(x)\,d\nu(y).
+\end{align*}
+Averaging over $y$ selects $x_0\in\T_L$ with $\int |G_S(x-x_0)/G_S(0)|^2\,d\nu(x)\ge w_b(S)^2/M$. Because $|G_S(d)/G_S(0)|^2$ decreases strictly for $d\in[0,L/2]$ (at half flux by $\sinh$, and at quarter flux since $\sinh^2(S(L-d))+\sinh^2(Sd)$ has negative derivative on $(0,L/2)$), subtracting from $M$ and restricting to $\{x:\dist(x,x_0)\ge d\}$ proves~\eqref{eq:conc}.
+\end{proof}
+
+\subsection{Filled-ring energy, full matrix rigidity, detuned flux, and level-count energy bounds}\label{sec:half_cons}
+Restoring \leavevmode\phantomsection\label{nt:Cphys}$C_{\mathrm{kin}}:=\hbar^2/(2m)$ and $d\mu=V(x)\,dx/C_{\mathrm{kin}}$ for a positive potential matrix $V$, any finite orthonormal family of twisted orbitals $\{u_i\}$ with occupations $0\le f_i\le 1$ and one-body density matrix $\rho(x):=\sum_i f_i u_i(x)u_i(x)^*$ obeys
+\begin{equation}\label{eq:filled}
+C_{\mathrm{kin}}\sum_i f_i\int_0^L |u_i'|^2\,dx - \int_0^L \tr(V\rho)\,dx \ge -C_{\mathrm{kin}}\sum_{j=1}^N\kappa_j^2 \ge -C_{\mathrm{kin}}K_b(M)^2.
+\end{equation}
+Testing with a rank-one atom at a maximizing point $x_0$ and top eigenvector $v\in\C^r$ of $\rho(x_0)$ (for quarter flux, applying the scalar bound to the compressed orbitals $v^* u_i$, which satisfy $\|v^* u_i'\|_2\le\|u_i'\|_2$ and $\sum_i f_i |v^* u_i(x)|^2\le R_\rho$) and optimizing its mass gives the local kinetic lower bound
+\begin{equation}\label{eq:local_kin}
+\sum_i f_i\int_0^L |u_i'|^2\,dx \ge \sup_{t\ge 0}\bigl\{2 R_{\rho}\,t\coth(bt) - t^2\bigr\} \ge \max\bigl(2R_{\rho}/b,\, R_{\rho}^2\coth(bR_{\rho})\bigr).
+\end{equation}
+
+\begin{proposition}[Full matrix equality class]\label{prop:mat_eq}
+At half flux, equality in~\eqref{eq:thm1} for $M>0$ holds if and only if $\mu$ consists of finitely many positive matrix atoms whose nonzero eigenvalues all exceed $2/b$, with mutually orthogonal ranges at distinct sites unless the two sites are antipodal. At quarter flux with real symmetric measures, the characterization is identical with no antipodal exception.
+\end{proposition}
+
+\begin{proof}
+Restrict $\mathcal{H}$ to the closed subspace of sections taking values in $\operatorname{ran}(W(x))$ $\nu$-a.e.\ (the complementary subspace lies in $\ker T_t$). On this reduced space, $\ker T_t=\{0\}$ at half flux by applying the Fourier uniqueness argument componentwise to $W^{1/2}f$. Equality forces $\rank T_{\kappa_N}=N$, hence at most $N$ support points (more points would yield $>N$ orthogonal nonzero sections by restricting columns of $W^{1/2}$ to disjoint neighborhoods), so the reduced space is $\bigoplus_x \operatorname{ran}(A_x)$ with $A_x:=\mu(\{x\})$ and $\sum_x\rank A_x=N$. In the rescaled atom basis, the $(x,y)$-block of $T_t$ is $(G_t(x-y)/G_t(0))A_x^{1/2}A_y^{1/2}$.
+
+Across every strict momentum drop, the common top projection commutes with $U_1$ and is therefore site-diagonal. Adjoining $0$ and $I$ at the endpoints, for each distinct momentum $t$ the difference between the spectral projections of $T_t$ for eigenvalues $>w_b(t)$ and $\ge w_b(t)$ is site-diagonal; these differences are pairwise orthogonal, sum to $I$, and on each difference space $T_t$ acts as $w_b(t)I$. Testing single-site vectors shows each diagonal mass $A_x$ has those assigned eigenvalues and every off-site block vanishes on those spaces. For non-antipodal $x\neq y$, $G_t(x-y)\neq 0$ for all $t>0$, forcing $A_x^{1/2}A_y^{1/2}=0$, i.e.\ orthogonal ranges. Conversely, these conditions block-diagonalize $T_t$ by site at every $t$ and yield equality. On the doubled ring for quarter flux, copies of the same site are antipodal while distinct original sites never become antipodes.
+\end{proof}
+
+\begin{proposition}[Detuned-flux comparison]\label{prop:detuned}
+Write $a=a_0+\delta$ with $a_0\in\{1/2,1/4\}$ and $-a_0<\delta<1-a_0$, under the corresponding hypotheses of \cref{thm:halfqtr}, and set \leavevmode\phantomsection\label{nt:cdet}$c_{\mathrm{det}}:=\min\{(a/a_0)^2,((1-a)/(1-a_0))^2\}$. Then the negative momenta at flux $a$ satisfy
+\begin{equation}\label{eq:detuned}
+\sum_j c_{\mathrm{det}}\,w_b\bigl(\kappa_j(a)/\sqrt{c_{\mathrm{det}}}\bigr) \le M.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Treating $n\ge 0$ and $n\le -1$ separately shows $(n+a)^2\ge c_{\mathrm{det}}(n+a_0)^2$ for every $n\in\Z$. Thus the detuned form dominates $c_{\mathrm{det}}$ times the reference form with measure $\mu/c_{\mathrm{det}}$. By min--max ordering, the reference problem has at least as many negative levels, each momentum at least $\kappa_j(a)/\sqrt{c_{\mathrm{det}}}$. Applying~\eqref{eq:thm1} and monotonicity of $w_b$ proves~\eqref{eq:detuned}.
+\end{proof}
+
+\begin{corollary}[Sharp $N$-level energy bound]\label{cor:energy_N}
+Under the hypotheses of \cref{thm:halfqtr} with exactly $N\ge 1$ strictly negative levels,
+\begin{equation}\label{eq:energy_N}
+\sum_{j=1}^N \kappa_j^2 \le K_b\bigl(M - 2(N-1)/b\bigr)^2,
+\end{equation}
+strictly for $N>1$. For every $M>2N/b$, the right-hand side is the supremum whenever $r\ge N$, and also for the half-flux scalar ring when $N=2$.
+\end{corollary}
+
+\begin{proof}
+For $x\ge 0$, set \leavevmode\phantomsection\label{nt:gex}$g_{\mathrm{ex}}(x):=w_b(\sqrt{x})-2/b$. The periodic Green function on length $2b$ at energy $-x$ has diagonal $\coth(b\sqrt{x})/(2\sqrt{x})$ by~\eqref{eq:Green} ($z=1$); multiplying its Fourier sum by $4x$ and dropping $n=0$ yields
+\[
+g_{\mathrm{ex}}(x) = \frac{4}{b}\sum_{n=1}^\infty \frac{x}{x+(\pi n/b)^2},
+\]
+which is strictly concave with $g_{\mathrm{ex}}(0)=0$. Hence $g_{\mathrm{ex}}(x)+g_{\mathrm{ex}}(y)>g_{\mathrm{ex}}(x+y)$ for $x,y>0$. Applying this inductively to~\eqref{eq:thm1} while retaining the threshold $2/b$ per level gives $g_{\mathrm{ex}}(\sum_j\kappa_j^2)\le M-2N/b$, and inverting $w_b$ proves~\eqref{eq:energy_N}. Placing $N-1$ orthogonal atoms (or two antipodal atoms for $N=2,a=1/2$) of mass $2/b+\varepsilon$ and one atom of the remaining mass approaches~\eqref{eq:energy_N} as $\varepsilon\downarrow 0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_envelopes.pdf}
+\caption{\textbf{(a)} Sharp fixed-mass half-moment envelopes $K_{L/2}(M)$ (half flux) and $K_L(M)$ (quarter flux) of \cref{thm:envelope} versus the Euclidean line bound $ML/2$, with random three-component matrix tests (\cref{sec:num_checks}). \textbf{(b)} Total winding-corrected cost $\sum_j w_{L/2}(\kappa_j)$ and ground-level cost $w_{L/2}(\kappa_1)$ for two scalar point masses $m_1=7,m_2=11$ at half flux versus separation $d/L$, saturating the budget $ML=18$ at the antipode $d/L=1/2$ (\cref{thm:halfqtr}).}
+\label{fig:envelopes}
+\end{figure}
+
+\section{Continuous family of sharp winding weights (\texorpdfstring{$-1\le c\le 2/3$}{-1 <= c <= 2/3})}\label{sec:allwc}
+
+\begin{proof}[Proof of \cref{thm:allwc}]
+By conjugation we may work with $z=e^{i\theta}$, $\theta\in[\arccos(2/3),\pi]$, and rescale to unit circumference $d:=(x-y)/L\in[0,1]$, \leavevmode\phantomsection\label{nt:uF}$u:=Lt>0$, and $T(u):=B_t B_t^*/G_t(0)$. Its normalized scalar kernel factor on $[0,1]$ is
+\[
+F_u(d) := f(d)+zg(d),\qquad f(d):=\frac{\sinh(u(1-d))}{\sinh u},\qquad g(d):=\frac{\sinh(ud)}{\sinh u}.
+\]
+\leavevmode\phantomsection\label{nt:hDEH}Set $h(x):=x\coth(ux)$ ($h(0)=1/u$), $D(d):=h(1-d)-h(1)$, $D_*(d):=D(1-d)$, $H(d):=h(1/2-d)-h(1/2)$, $H_+(d):=(1/2-d)\tanh(u(1/2-d))-\frac{1}{2}\tanh(u/2)$, and $K_{\mathrm{ker}}(d):=H(d)+H_+(d)=h(1-2d)-h(1)$ (by the double-angle identity $\coth v+\tanh v=2\coth(2v)$). Direct differentiation gives $\partial_u f=fD$, $\partial_u g=gD_*$, $(f-g)H=fD-gD_*$, and $(f+g)H_+=fD+gD_*$.
+
+We seek a $1$-periodic function $A$ and a $z^2$-twisted function $B(d)=b(d)+z^2 b(1-d)$ solving the differential identity
+\begin{equation}\label{eq:diff_F}
+\partial_u F_u = A F_u + B \overline{F_u}.
+\end{equation}
+Set $E_{\mathrm{ker}}:=(D+D_*)/2$ and define the two candidate pairs
+\[
+A_- := \frac{E_{\mathrm{ker}}-cH}{1-c},\quad b_- := \frac{H-D_*}{2(1-c)},\qquad
+A_+ := \frac{E_{\mathrm{ker}}+cH_+}{1+c},\quad b_+ := \frac{H_+-D_*}{2(1+c)}
+\]
+(using the plus pair only for $c>0$). Writing $s=\pm 1$ and $H_-:=H$, the relations above give $g b_s(d)=-s f b_s(1-d)$; expanding $B\overline{F_u}$ via $\bar{z}=2c-z$ and $z^2=2cz-1$ shows that the coefficients of $f$ and $zg$ in $A_s F_u + B_s\overline{F_u}$ equal $A_s+b_s(d)-(1+2sc)b_s(1-d)=D$ and $A_s+b_s(1-d)-(1+2sc)b_s(d)=D_*$, verifying~\eqref{eq:diff_F} without dividing by $f-g$. Use $(A_-,b_-)$ when $c\le 0$, and average the two pairs with weights $(1+sc)/2$ when $0<c\le 2/3$, obtaining
+\begin{equation}\label{eq:avg_pair}
+A = E_{\mathrm{ker}} + \frac{c}{2}(K_{\mathrm{ker}}-2H),\qquad b = \frac{1}{4}(K_{\mathrm{ker}}-2D_*).
+\end{equation}
+In both cases $b(1)=0$ and $A(0)+B(0)=0$, so extending $A$ periodically and $B$ with multiplier $z^2$ preserves~\eqref{eq:diff_F} for negative differences as well.
+
+\emph{Positivity of periodic Fourier coefficients.} \leavevmode\phantomsection\label{nt:pcurv}Put $p(x):=h''(x)=2u(ux\coth(ux)-1)/\sinh^2(ux)>0$ for $x>0$, with $p(0)=2u/3$. Since $\frac{d}{dv}[v(2+\cosh 2v)-\frac{3}{2}\sinh 2v]=4\sinh v(v\cosh v-\sinh v)>0$, $p$ is even and strictly decreasing on $[0,\infty)$, admitting the layer representation
+\begin{equation}\label{eq:layer}
+p(x) = p(1) + \int_0^1 [-p'(r)]\,\1_{|x|\le r}\,dr,\qquad |x|\le 1.
+\end{equation}
+For $q=2\pi n\neq 0$ and \leavevmode\phantomsection\label{nt:epssign}$\epsilon=(-1)^n$, two integrations by parts give
+\begin{align*}
+q^2\widehat{E}_n &= \int_0^1 p(x)(1-\cos qx)\,dx > 0,\qquad q^2\widehat{H}_n = 2\int_0^{1/2} p(x)(1-\epsilon\cos qx)\,dx > 0,\\
+q^2\widehat{K}_n &= 4\int_0^1 p(x)(1-\epsilon\cos(qx/2))\,dx > 0.
+\end{align*}
+Thus $\widehat{A}_n>0$ immediately for $c\le 0$. For $0<c\le 2/3$, write
+\begin{align*}
+q^2\widehat{A}_n &= \int_0^1 p(x)(1-\cos qx)\,dx\\
+&\quad + 2c\left[\int_{1/2}^1 p(x)(1-\epsilon\cos(qx/2))\,dx + \epsilon\int_0^{1/2} p(x)(\cos qx-\cos(qx/2))\,dx\right].
+\end{align*}
+For odd $n$ ($\epsilon=-1$), the expression is affine in $c\in[0,1]$ and positive at $c=0$; at $c=1$, the first-half integrand multiplies $p(x)$ by $1-3\cos qx+2\cos(qx/2)$, whose integral over $[0,l]$ ($l\le 1/2$) multiplied by $|q|$ is $y-3\sin y+4\sin(y/2)$ ($y=|q|l$). This is nonnegative on $(0,\pi]$ (as $2\sin(y/2)\ge\sin y$ and $y>\sin y$), on $[\pi,2\pi]$ (by signs), on $[2\pi,7]$ (as $y-5(y-2\pi)>0$ by Lipschitz continuity of $\sin$), and on $[7,\infty)$ (as $y-7\ge 0$). The layer decomposition~\eqref{eq:layer} and strict positivity on $[1/2,1]$ yield $\widehat{A}_n>0$ for all odd $n$ and all $c\in[0,1]$. For even $n\neq 0$ ($\epsilon=+1$), at $c=2/3$ the first-half bracket becomes $1-\cos qx+\frac{4}{3}(\cos qx-\cos(qx/2))=\frac{2}{3}(1-\cos(qx/2))^2\ge 0$; affinity in $c\in[0,2/3]$ and strict positivity on $[1/2,1]$ prove $\widehat{A}_n>0$ for all even $n\neq 0$.
+
+\emph{Positivity of reflected Fourier coefficients.} At frequencies $q=2\theta+2\pi n$, the coefficient of $B$ is $b_n=2\int_0^1 b(d)\cos(qd)\,dd$. For $c\le 0$, put $P_{\mathrm{ref}}:=2(1-c)b_-$, which obeys $P_{\mathrm{ref}}(1)=0$ and $-P_{\mathrm{ref}}'(d)=\int_{d-1/2}^d p(x)\,dx>0$ (settling $q=0$). Inserting each layer $\1_{|x|\le r}$ into the derivative formula gives $P_r(1)=0$ and, for $q\neq 0$,
+\[
+q^2\int_0^1 P_r(d)\cos(qd)\,dd = \begin{cases}
+r + (1-2\cos(q/2))\sin(qr)/q, & 0<r\le 1/2,\\
+(r-1/2)(1-\cos q) + \int_r^1(1-\cos qx)\,dx, & 1/2\le r\le 1.
+\end{cases}
+\]
+The second branch is nonnegative; on the first branch (taking $q>0$), if $\sin(qr)\ge 0$ then $1-2\cos(q/2)\ge -1$ and $\sin(qr)<qr$, while if $\sin(qr)<0$ then $qr>\pi>3$ and $1-2\cos(q/2)\le 3$. Thus $b_n>0$ for every real $q$.
+
+\leavevmode\phantomsection\label{nt:Pref}For $0<c\le 2/3$, put $P_{\mathrm{ref}}:=4b=K_{\mathrm{ker}}-2D_*$. Here $|\cos(q/2)|=c\le 2/3$ and $q\neq 0$; we have $P_{\mathrm{ref}}(1)=P_{\mathrm{ref}}'(1)=0$ and $P_{\mathrm{ref}}''(d)=4p(1-2d)-2p(d)$. Each layer $\1_{|x|\le r}$ gives
+\[
+q^2\int_0^1 P_r(d)\cos(qd)\,dd = 2r + \frac{2\sin(qr)}{q} - \frac{8\cos(q/2)\sin(qr/2)}{q} = \frac{2}{|q|}\bigl(y + \sin y - 4C_q\sin(y/2)\bigr),
+\]
+where $y=|q|r>0$ and $C_q=\cos(q/2)$ satisfies $|C_q|=c\le 2/3$. For $0<y\le 2$, $y>2\sin(y/2)$ and $\cos(y/2)\ge 1-y^2/8\ge 1/2$, so $y+\sin y>3\sin(y/2)>\frac{8}{3}|\sin(y/2)|$. For $y\ge 2$, $y+\sin y$ is nondecreasing and $2+\sin 2>2+2-8/6=8/3$, so again $y+\sin y-4C_q\sin(y/2)>0$. Hence $b_n>0$ for all $n\in\Z$.
+
+\emph{Differential inequality, rigidity, and consequences.} Letting \leavevmode\phantomsection\label{nt:Vn}$a_n:=\widehat{A}_n$ ($n\neq 0$) and letting $V_n$ multiply by $e^{i(2\theta+2\pi n)x/L}$ on $\mathcal{H}$, the seam identity $a_0=-\sum_{n\neq 0}a_n-\sum_n b_n$ and reality of $\mu$ turn~\eqref{eq:diff_F} into the trace-norm convergent operator identity
+\begin{equation}\label{eq:Tprime}
+T'(u) = \sum_{n\neq 0} a_n\bigl(U_n T(u) U_n^* - T(u)\bigr) + \sum_{n\in\Z} b_n\bigl(V_n \overline{T(u)} V_n^* - T(u)\bigr),
+\end{equation}
+where $\overline{T}$ denotes coordinatewise complex conjugation (isospectral to $T$). For small $\delta>0$, $T(u)+\delta T'(u)$ is a convex combination of operators isospectral to $T(u)$, giving $S_j(T(u+\delta))\le S_j(T(u))+O(j\delta^2)$ uniformly on compact intervals of $(0,\infty)$. Subdividing proves monotonicity of $S_j(T(u))$, and telescoping~\eqref{eq:telescope} yields~\eqref{eq:Wc_bound}.
+
+At equality with $M>0$, the injectivity and finite-support reduction of \cref{prop:mat_eq} apply verbatim. Across any strict drop $u=L\kappa_j>v=L\kappa_{j+1}$, $S_j(T(\cdot))$ is constant on $[v,u]$; at an interior point $s$, the unique maximizing projection $P$ obeys $\Tr(PT'(s))=0$. Since every term in~\eqref{eq:Tprime} has nonpositive trace against $P$ and $a_1>0$, $U_1^* P U_1$ also maximizes, forcing $[P,U_1]=0$ and site-diagonality of $P(s)$. Because the diagonal blocks of $T(s)$ are the $s$-independent atomic masses $A_x$, site-diagonality of $P(s)$ gives $\Tr(P(s)T(s'))=\sum_x\tr(P_x(s)A_x)=S_j(T(s))=S_j(T(s'))$ for any $s'\in(v,u)$, so the spectral gap at $s'$ forces $P(s)=P(s')$ identically along the drop interval. For $0<\theta<\pi$, $F_u(d)=f+e^{i\theta}g$ never vanishes on $(0,1)$ (its imaginary part is $g\sin\theta>0$), so antipodal overlap is permitted only at $c=-1$. For $-1\le c\le 0$, $W_c=(1+c)w_L-c w_{L/2}$ is strictly convex with $W_c(t)/t$ strictly decreasing, and $|F_u(d)|^2=\cos^2(\theta/2)\cosh^2(u(1/2-d))/\cosh^2(u/2)+\sin^2(\theta/2)\sinh^2(u(1/2-d))/\sinh^2(u/2)$ decreases strictly on $[0,1/2]$, extending \cref{thm:envelope} and \cref{cor:conc}. Finally, for every $a\notin\Z$, \leavevmode\phantomsection\label{nt:Gzero}Cauchy--Schwarz on the mode sum of $G(x):=G_{\sqrt{x}}(0)$ gives $2(G')^2<G G''$, so $(1/G)''<0$, making the excess cost $W_c(\sqrt{x})-W_c(0)$ strictly concave and proving~\eqref{eq:energy_Nc} as in \cref{cor:energy_N}.
+\end{proof}
+
+\begin{proposition}[Exact positivity threshold of the averaged pair~\eqref{eq:avg_pair}]\label{prop:obstruction}
+For every fixed $c>2/3$ and every nonzero even integer $n$ ($q=2\pi n$), the periodic coefficient $\widehat{A}_n$ of the averaged pair~\eqref{eq:avg_pair} is strictly negative for all sufficiently large $u$.
+\end{proposition}
+
+\begin{proof}
+Using the half-line cosine transform~\eqref{eq:cosine_tr} proved in \cref{sec:allflux} below, $\int_{1/2}^\infty p(x)\,dx=1-h'(1/2)=O(ue^{-u})$ gives, with $y:=\pi|q|/(2u)$,
+\[
+q^2\widehat{A}_n = 1 - \Phi(y) + 2c\bigl[\Phi(y)-\Phi(y/2)\bigr] + O(ue^{-u}) = \Bigl(\frac{1}{3}-\frac{c}{2}\Bigr)y^2 + O(y^4) + O(ue^{-u}),
+\]
+where $\Phi(y)=y^2/\sinh^2 y = 1 - \frac{1}{3}y^2 + O(y^4)$. For $c>2/3$ and fixed $q\neq 0$, taking $u\to\infty$ makes the right-hand side strictly negative (\cref{fig:fourier_pos}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_fourier_positivity.pdf}
+\caption{\textbf{(a)} Normalized decreasing curvature kernel $p(x)/p(0)$ and a layer slice $\1_{|x|\le r}$ illustrating the layer decomposition~\eqref{eq:layer}. \textbf{(b)} Periodic Fourier coefficient $q^2\widehat{A}_2$ ($q=4\pi$) of the averaged pair~\eqref{eq:avg_pair} versus $c=\cos\theta$: strictly positive for all $c\le 2/3$ (\cref{thm:allwc}), crossing zero past $c=2/3$ at large $u$ (\cref{prop:obstruction}).}
+\label{fig:fourier_pos}
+\end{figure}
+
+\section{Sharp half-moment constant for all nonintegral fluxes}\label{sec:allflux}
+
+\begin{proof}[Proof of \cref{thm:allflux}]
+\cref{thm:allwc} already establishes~\eqref{eq:Wc_bound} for $c\le 2/3$ (in particular all $\theta\ge\pi/3$). Since $2t/W_c(t)=\sinh(Lt)/(\cosh(Lt)-c)$ has derivative with sign $1-c\cosh(Lt)$, its supremum over $t>0$ equals $k(a)$, attained uniquely at $Lt_*=\operatorname{arcosh}(1/c)$ when $c>0$ (and never attained when $c\le 0$). Thus~\eqref{eq:allflux} and its rigidity follow from \cref{thm:allwc} whenever $\theta\ge\pi/3$. \leavevmode\phantomsection\label{nt:mw}Assume now $0<\theta<\pi/3$ ($1/2<c<1$), and rescale to $L=1$, $m:=ML$, $u=Lt$, and $w(u):=LW_c(u/L)$.
+
+\emph{Step~1 (Positivity of~\eqref{eq:Tprime} through $u\le s_0=11/2$).} The algebraic identity~\eqref{eq:diff_F} for the averaged pair~\eqref{eq:avg_pair} holds for all $c\in(1/2,1)$. Its periodic coefficients $q^2\widehat{A}_n$ ($q=2\pi n\neq 0$) were already shown strictly positive for odd $n$ and all $c\in[0,1]$ in \cref{sec:allwc}. For even $n\neq 0$, $q^2\widehat{A}_n$ is affine in $c$, positive at $c=0$, and at $c=1$ equals $J_u(q)+2\int_{1/2}^1 p(x)(1-\cos qx)\,dx$, where
+\[
+J_u(q) := \int_0^1 p(x)\bigl[1 + \cos(qx) - 2\cos(q/2)\cos(qx/2)\bigr]\,dx.
+\]
+Moreover, for every reflected frequency $q=2\theta+2\pi n$, $q^2 b_n = J_u(q)$. Thus proving $J_u(q)>0$ for all $q\neq 0$ and $0<u\le s_0=11/2$ simultaneously establishes positivity of both $a_n$ and $b_n$ on $(0,s_0]$.
+
+\leavevmode\phantomsection\label{nt:Cq}By evenness let $q>0$ and set $C_q:=\cos(q/2)$. If $q\le 2\pi/3$, the bracket $2\cos(qx/2)(\cos(qx/2)-C_q)$ is strictly positive on $[0,1)$. If $C_q\le 1/2$, the layer integral $(y+\sin y-4C_q\sin(y/2))/q$ ($y=qr$) is strictly positive for all $y>0$ (at least $y-2\sin(y/2)+\sin y>0$ on $(0,\pi]$, $y-3>0$ on $(\pi,2\pi]$, and $y-5>0$ on $(2\pi,\infty)$). The remaining case requires $q>10\pi/3$ and $C_q>1/2$.
+
+For $0<u\le 3$, integrating by parts and monotonicity of $p$ give $|\int_0^1 p(x)\cos(kx)\,dx|\le p(0)/k$, whence $J_u(q)\ge h'(1)-5p(0)/q=h'(1)-10u/(3q)$. Since $p(x)/u$ decreases in $u$, $h'(1)/u=\int_0^1(p(x)/u)\,dx$ is minimized on $(0,3]$ at $u=3$, where $h'(1)/3>0.974/3>1/\pi>10/(3q)$, giving $J_u(q)>0$.
+
+For $3\le u\le s_0$, we use the exact half-line cosine transform
+\begin{equation}\label{eq:cosine_tr}
+\int_0^\infty p(x)\cos(kx)\,dx = \Phi\Bigl(\frac{\pi k}{2u}\Bigr),\qquad \Phi(y):=\frac{y^2}{\sinh^2 y}.
+\end{equation}
+Indeed, $h(x)-x=2x\sum_{n\ge 1}e^{-2unx}$ on $x>0$ with right derivative $-1$ at $0$; integrating twice by parts yields $1-k^2\frac{d}{dk}\sum_{n\ge 1}\frac{2k}{(2un)^2+k^2}$ (justified by the majorant $\sum 2/(2un)^2$), and evaluating the sum via the periodic version of~\eqref{eq:Green} on length $\pi/u$ yields $\Phi(\pi k/(2u))$. Putting $T_{\mathrm{tail}}:=1-h'(1)=\int_1^\infty p(x)\,dx$ (decreasing in $u$: $T_{\mathrm{tail}}<0.026$ for $u\ge 3$ and $T_{\mathrm{tail}}<0.005$ for $u\ge 4$), nonnegativity of $\Phi$ gives $J_u(q)\ge 1-4T_{\mathrm{tail}}-2C_q\Phi(\pi q/(4u))$. Using strict monotonicity of $\Phi$:
+\begin{itemize}
+\item For $3\le u\le 4$ ($q>10\pi/3$), $\pi q/(4u)>2.05$ and $\Phi(2.05)<0.30$, so $J_u(q)>1-4(0.026)-2(0.30)>0.29>0$.
+\item For $4\le u\le 11/2$ and $C_q\le 0.8$, $\pi q/(4u)>1.49$ and $\Phi(1.49)<0.51$, so $J_u(q)>1-0.02-1.6(0.51)>0.16>0$.
+\item For $4\le u\le 11/2$ and $C_q>0.8$, $\cos(5.6)<0.8$ forces $q>11.2$, so $\pi q/(4u)>1.59$ and $\Phi(1.59)<0.46$, giving $J_u(q)>1-0.02-2(0.46)>0.06>0$.
+\end{itemize}
+Hence $J_u(q)>0$ everywhere on $(0,s_0]$, so every ordered sum $S_j(T(u))$ is nonincreasing on $(0,s_0]$.
+
+\emph{Step~2 (Switched dominating kernel for deep levels $u>s_0$).} For $d\in[-1/2,1/2]$ (extended with twist $z$) and $u=s_0+v\ge s_0$ ($v\ge 0$), define the switched scalar kernel \leavevmode\phantomsection\label{nt:Hv}$H_v(d):=F_{s_0}(d)e^{-v|d|}$ and its trace-$m$ evaluation operator $\mathcal{T}(u)$ (agreeing with $T(u)$ for $u\le s_0$). Because the periodic factor $e^{-v|d|}$ has nonnegative Fourier coefficients $\frac{2v(1-(-1)^n e^{-v/2})}{v^2+4\pi^2 n^2}$ summing to $1$, multiplying kernels yields a unitary convex average as in~\eqref{eq:convex_hf}, so every $S_j(\mathcal{T}(u))$ remains nonincreasing across the join and on all of $(0,\infty)$.
+
+\leavevmode\phantomsection\label{nt:F0B0}To lower-bound the twisted Fourier coefficients $\widehat{H}_v(n)$ at $p_n=2\pi n+\theta$, write $F_{s_0}(d)=(1-B_0)e^{-s_0 d}+B_0 e^{s_0 d}$ on $[0,1/2]$ with $B_0:=(z-e^{-s_0})/(2\sinh s_0)$. Applying $-\partial_d^2+u^2$ to $H_v$ produces a derivative-jump atom of mass $w(s_0)+2v$ at $d=0$, a slope-reversal atom $-2v e^{-v/2}F_{s_0}(1/2)$ at $d=1/2$, and density $4s_0 v B_0 e^{(s_0-v)d}$ on $(0,1/2)$ (conjugate-reflected on $(-1/2,0)$). Integrating twice by parts against $e^{-ip_n d}$ yields
+\begin{equation}\label{eq:Dv}
+(p_n^2+u^2)\widehat{H}_v(n) \ge w(s_0) + 2v - 2v e^{-v/2}|F_{s_0}(1/2)| - 8 s_0 v |B_0| I_{\mathrm{sw}}(v) =: D_{\mathrm{sw}}(v),
+\end{equation}
+where $I_{\mathrm{sw}}(v):=\int_0^{1/2} e^{(s_0-v)d}\,dd$. Here $|F_{s_0}(1/2)|\le 1/\cosh(s_0/2)<0.128$, $|B_0|\le 1/(e^{s_0}-1)$, $w(s_0)\ge 2s_0\tanh(s_0/2)$, and convexity $e^{s_0 d}\le 1+2d(e^{s_0/2}-1)$ on $[0,1/2]$ gives $v I_{\mathrm{sw}}(v)\le 1+(e^{s_0/2}-1)/e$ (using $vd e^{-vd}\le 1/e$). Since $e^{s_0/2}=e^{11/4}\in(15.6,15.7)$ and $e>2.7$,
+\[
+1-\tanh(s_0/2) + \frac{4}{e^{s_0}-1}\Bigl(1+\frac{e^{s_0/2}-1}{e}\Bigr) < 0.12,
+\]
+giving $D_{\mathrm{sw}}(v)>2(0.88 s_0 + 0.872 v)>1.74 u = \frac{87}{50}u$ (with $D_{\mathrm{sw}}(0)=w(s_0)$).
+
+\emph{Step~3 (Summation and rigidity).} Define \leavevmode\phantomsection\label{nt:dtheta}$d_\theta(u):=w(u)$ for $0<u\le s_0$ and $d_\theta(u):=D_{\mathrm{sw}}(u-s_0)$ for $u>s_0$. For $u>s_0$,~\eqref{eq:Dv} gives $\mathcal{T}(u)\ge D_{\mathrm{sw}}(u-s_0) B_u B_u^*$ in quadratic forms, so $\lambda_j(\mathcal{T}(L\kappa_j))\ge d_\theta(L\kappa_j)$ at every crossing. Telescoping~\eqref{eq:telescope} with $\mathcal{T}$ yields
+\begin{equation}\label{eq:dtheta_sum}
+\sum_{j=1}^N d_\theta(L\kappa_j) \le ML,
+\end{equation}
+which implies~\eqref{eq:join_bound}. Since $2\sin\theta<\sqrt{3}<1.74$ for $\theta\in(0,\pi/3)$, every deep level $L\kappa_j>s_0$ gives strict slack in~\eqref{eq:allflux}. On $(0,s_0]$, $w(u)\ge 2u\sin\theta$ with equality solely at $u=Lt_*=\operatorname{arcosh}(1/c)<\operatorname{arcosh}(2)<s_0$; thus equality in~\eqref{eq:allflux} precludes deep levels and forces the atomic rigidity of \cref{thm:allwc} with every nonzero mass eigenvalue equal to $2t_*\sin\theta$. Rank-one atoms (and smooth approximations) establish sharpness.
+\end{proof}
+
+\begin{corollary}[Small-flux fixed-count energy bound]\label{cor:small_flux_E}
+For $0<\theta<\pi/3$ and $M\le W_c(11/(2L))$, every finite positive real symmetric matrix measure with exactly $N\ge 1$ strictly negative levels satisfies~\eqref{eq:energy_Nc}, strictly for $N>1$, with the right-hand side equal to the supremum whenever $r\ge N$ and $N W_c(0)<M\le W_c(11/(2L))$.
+\end{corollary}
+
+\begin{proof}
+The one-level trace bound gives $W_c(\kappa_1)\le M\le W_c(11/(2L))$, so $L\kappa_1\le 11/2$ and~\eqref{eq:join_bound} yields~\eqref{eq:Wc_bound}. Strict concavity of $W_c(\sqrt{x})-W_c(0)$ (proved in \cref{sec:allwc} for all $a\notin\Z$) then gives~\eqref{eq:energy_Nc} as in \cref{cor:energy_N} (\cref{fig:allflux_join}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_allflux_join.pdf}
+\caption{\textbf{(a)} Optimal all-flux half-moment constant $\frac{1}{2}k(a)$ of \cref{thm:allflux} across reduced flux $a\in(0.02,0.50]$, with random three-component real matrix tests (\cref{sec:num_checks}). \textbf{(b)} Switched deep-level weight $d_\theta(u)$ of~\eqref{eq:dtheta_sum} versus exact weight $w(u)$, linear floor $\frac{87}{50}u$, and sharp tangent $2u\sin\theta$ across the join $s_0=11/2$ at $a=0.08$.}
+\label{fig:allflux_join}
+\end{figure}
+
+\section{Arbitrary depths on three sites, semicircles, and low-flux obstructions}\label{sec:deep}
+
+\subsection{Lindblad-type comparison and proofs of Theorems~\ref{thm:threesite} and~\ref{thm:semicircle}}\label{sec:lindblad}
+
+\begin{lemma}[Log-derivative bounds for $c>2/3$ and $u\ge 11/2$]\label{lem:R_bounds}
+\leavevmode\phantomsection\label{nt:Rlog}On the unit circle, set $R(d):=-\partial_u F_u(d)/F_u(d)$ (extended by $R(-d)=\overline{R(d)}$, $1$-periodic, with $R(0)=0$). For $c>2/3$ and $u\ge s_0=11/2$, on $0\le d\le 1/2$,
+\begin{equation}\label{eq:R_bounds}
+\operatorname{Re}R(d) \ge 0.92\,d,\qquad 0\le \operatorname{Re}R'(d)\le 1.5,\qquad |\operatorname{Im}R'(d)|\le 0.47,
+\end{equation}
+where primes denote spatial $d$-derivatives (one-sided at the endpoints).
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:trpm}Put $t:=1/2-d$. Rotating $F_u$ by $e^{-i\theta/2}$ gives $\cos(\theta/2)\frac{\cosh(ut)}{\cosh(u/2)}-i\sin(\theta/2)\frac{\sinh(ut)}{\sinh(u/2)}$, so $\operatorname{Re}R=-\partial_u\log|F_u|$ is a convex combination of $r_+:=\frac{1}{2}\tanh(u/2)-t\tanh(ut)\ge d\tanh(u/2)>0.99\,d$ and $r_-:=h(1/2)-h(t)\ge d(\coth(u/2)-2/u)\ge \frac{7}{11}d$ (by convexity of $h$). Since $\tanh(ut)\le\tanh(u/2)$, the second weight is at most $\sin^2(\theta/2)=(1-c)/2<1/6$, yielding $\operatorname{Re}R(d)\ge \frac{5}{6}(0.99\,d)+\frac{1}{6}(\frac{7}{11}d)>0.92\,d$.
+
+For the spatial derivative, set \leavevmode\phantomsection\label{nt:zetaphi}$\rho_u:=e^{-u}$, $\zeta:=(z-\rho_u)/(1-z\rho_u)=e^{i\phi}$, $C_0:=\cos\phi$, $S_0:=\sin\phi$, and $e_0:=-u\partial_u\phi=2u\rho_u\sin\theta/|1-z\rho_u|^2$. Since $e^{5.5}>240$ and $c>2/3$, we have $C_0>0.65$, $0\le S_0<0.76$, and $0\le e_0<0.05$. Writing $F_u\propto e^{ut}+\zeta e^{-ut}$ gives $\partial_d F_u/F_u=-u\tanh(ut-i\phi/2)$. \leavevmode\phantomsection\label{nt:yD0}Differentiating in $u$ with $y:=2ut$ and $D_0:=\cosh y+C_0$ gives
+\[
+\operatorname{Re}R' = \frac{\sinh y}{D_0} + \frac{y(1+C_0\cosh y)-e_0 S_0\sinh y}{D_0^2},\qquad
+\operatorname{Im}R' = -\frac{S_0}{D_0} + \frac{y S_0\sinh y + e_0(1+C_0\cosh y)}{D_0^2}.
+\]
+Since $D_0=\cosh y+C_0>1.65>e_0 S_0$, we have $\operatorname{Re}R'\ge 0$. Dropping the negative term and setting $w=y/2$, $l=\tanh w$, $b_0=(1-C_0)/(1+C_0)$ gives $\operatorname{Re}R'\le(1+b_0)(l+w(1-l^2))<\frac{2}{1.65}(1.23)<1.5$ (the maximum of $l+w(1-l^2)$ occurs at $w\tanh w=1$, where $w<1.23$ since $e^{2.46}>10$). Finally, $\operatorname{Im}R'\ge -0.76/1.65>-0.47$ and $\operatorname{Im}R'\le 0.76/\sqrt{2(1+0.65)}+0.05/1.65<0.47$ using $y/D_0\le y/(1+C_0+y^2/2)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:threesite}]
+\cref{thm:allwc} leaves $c>2/3$, and \cref{thm:allflux} already establishes monotonicity of $S_j(T(u))$ on $(0,s_0]$. Assume $c>2/3$, $u\ge s_0$, and work on the reduced finite-site space of \cref{prop:mat_eq} with at most three distinct sites. Choose as origin the common vertex of the two shortest circle arcs of the triangle, letting $x_1,x_2$ be the signed positions of the other two sites with side lengths $a_1\le a_2\le a_3$ ($a_1=|x_1|$, $a_2=|x_2|$, $a_3=\dist(x_1,x_2)$). Form the $2\times 2$ Hermitian matrix \leavevmode\phantomsection\label{nt:Hmat}
+\[
+H_{ij} := R(x_i) + \overline{R(x_j)} - R(x_i-x_j),\qquad i,j\in\{1,2\}.
+\]
+By \cref{lem:R_bounds}, $H_{ii}=2\operatorname{Re}R(a_i)\ge 1.84\,a_i$, $|\operatorname{Re}H_{12}|=|\operatorname{Re}R(a_1)-(\operatorname{Re}R(a_3)-\operatorname{Re}R(a_2))|\le 1.5\,a_1$ (as $0\le a_3-a_2\le a_1$), and $|\operatorname{Im}H_{12}|\le 0.94\,a_1$ (since $\operatorname{Im}R$ is $0.47$-Lipschitz). Thus $|H_{12}|^2\le(1.5^2+0.94^2)a_1^2<1.84^2 a_1 a_2\le H_{11}H_{22}$, proving $H\succ 0$ (for two sites only $H_{11}>0$ is needed; one site makes $T$ constant).
+
+Adjoin a zero row and column at the origin and factor $H_{ij}=\sum_\alpha l_{\alpha i}\overline{l_{\alpha j}}$ so $\{l_\alpha\}$ spans all functions on the sites vanishing at the origin. Letting $D_\alpha$ multiply site $i$'s block by $l_{\alpha i}$ and $J_0$ multiply by $\operatorname{Im}R(x_i)$, the identity $H_{ii}=2\operatorname{Re}R(x_i)$ yields the Lindblad-type generator identity
+\begin{equation}\label{eq:lindblad}
+T'(u) = \sum_\alpha\Bigl(D_\alpha T(u) D_\alpha^* - \tfrac{1}{2}D_\alpha^* D_\alpha T(u) - \tfrac{1}{2}T(u) D_\alpha^* D_\alpha\Bigr) - i[J_0,T(u)].
+\end{equation}
+For any rank-$j$ projection $P$ maximizing $S_j(T)$ (necessarily commuting with $T$), $\Tr(P[J_0,T])=0$, and in a common eigenbasis ($P$ selecting $i\le j$), each normal $D=D_\alpha$ contributes $\sum_{i\le j<k}(\lambda_k|D_{ik}|^2-\lambda_i|D_{ki}|^2)\le -(\lambda_j-\lambda_{j+1})\sum_{i\le j<k}|D_{ik}|^2\le 0$ (since $\Tr(P(DD^*-D^*D))=0$ equates the two squared cross sums). At a spectral gap, equality forces $[P,D_\alpha]=0$ for all $\alpha$, hence site-diagonality of $P$. Since $S_j(T(u))$ is locally Lipschitz with upper right derivative bounded by $\max_P\Tr(PT'(u))\le 0$, every $S_j(T(u))$ decreases on $[s_0,\infty)$ (even for complex Hermitian masses). Combining with $(0,s_0]$ and applying~\eqref{eq:telescope}, the gap-rigidity argument of \cref{sec:allwc}, and concavity of $W_c(\sqrt{x})-W_c(0)$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:semicircle}]
+Rotate the seam so $\supp\mu\subset[0,1/2]$ (in circumference units), and assume $c>2/3$, $u\ge s_0$. For any finite set of distinct nonzero points in $(0,1/2]$ with base point $0$, integrating the mixed derivative $K_{\mathrm{sc}}(v-w):=R''(v-w)$ (with jump $R'(0+)-R'(0-)=2\operatorname{Re}R'(0+)$ along the diagonal) gives
+\begin{equation}\label{eq:H_int}
+H_{ij} = R(x_i)+R(-x_j)-R(x_i-x_j) = 2\operatorname{Re}R'(0+)\min(x_i,x_j) + \int_0^{x_i}\int_0^{x_j} K_{\mathrm{sc}}(v-w)\,dw\,dv.
+\end{equation}
+Thus $H$ is the quadratic form of $2\operatorname{Re}R'(0+)I + K_{\mathrm{sc}}$ on the linearly independent indicators $\1_{[0,x_i]}\in L^2([0,1/2])$. By \cref{lem:R_bounds}, $2\operatorname{Re}R'(0+)\ge 1.84$. \leavevmode\phantomsection\label{nt:wZT0}For $d>0$, setting $w:=u(1/2-d)$, $Z:=w-i\phi/2$, and $T_0:=\tanh Z$, differentiating $\partial_d F_u/F_u$ gives $K_{\mathrm{sc}}(d)=-2u\sech^2 Z\,[1-(w+i e_0/2)T_0]$ (with $K_{\mathrm{sc}}(-d)=\overline{K_{\mathrm{sc}}(d)}$). Since the diagonal slice of $[0,1/2]^2$ at offset $d$ has length $1/2-|d|$, the squared Hilbert--Schmidt norm of $K_{\mathrm{sc}}$ obeys
+\begin{equation}\label{eq:HS_bound}
+\|K_{\mathrm{sc}}\|_{\mathrm{HS}}^2 = 2\int_0^{1/2}\Bigl(\frac{1}{2}-d\Bigr)|K_{\mathrm{sc}}(d)|^2\,dd \le 8\int_0^\infty w|\sech^2 Z|^2\bigl|1-(w+i e_0/2)T_0\bigr|^2\,dw.
+\end{equation}
+Using $|\sech^2 Z|\le\frac{2}{1.65}\sech^2 w$, $\operatorname{Re}T_0\ge\tanh w$, and $|T_0|^2-\tanh^2 w\le 0.35\sech^2 w$, we obtain $|1-wT_0|^2\le(1-w\tanh w)^2+0.35 w^2\sech^2 w$. \leavevmode\phantomsection\label{nt:A4Jk}Put $A_4:=\int_0^\infty w\sech^4 w\,dw\le 1/3$ (as $w\le\sinh w$) and $J_k:=\int_0^\infty w^3\sech^k w\,dw$, with $J_4\le 16\cdot 6/4^4=3/8$ ($\sech w\le 2e^{-w}$). Integrating by parts gives $\int_0^\infty w\sech^4 w(1-w\tanh w)^2\,dw=J_4-J_6$ and $J_6=0.8 J_4-0.3 A_4$, whence
+\[
+\int_0^\infty w\sech^4 w\,|1-wT_0|^2\,dw \le J_4 - 0.65 J_6 = 0.48 J_4 + 0.195 A_4 \le 0.245.
+\]
+By the triangle inequality in weighted $L^2$, $\|K_{\mathrm{sc}}\|_{\mathrm{HS}}\le\sqrt{8}\,\frac{2}{1.65}(\sqrt{0.245}+0.025\sqrt{1/3})<1.75<1.84$, proving $H\succ 0$ on every finite subset of $(0,1/2]$.
+
+Thus~\eqref{eq:lindblad} establishes monotonicity of $S_j(T(u))$ for every finitely supported measure on $[0,1/2]$. For a general positive measure on $[0,1/2]$, partition $[0,1/2]$ into subintervals of mesh $\to 0$ and evaluate $F_u$ at cell representatives: the approximating operators are isospectral (up to zeros) to finite-site operators with cell masses $\mu(I_m)$, and converge in operator norm to $T(u)$ by uniform continuity of $F_u$. Hence monotonicity of every $S_j(T(u))$ passes to the limit; equality in~\eqref{eq:telescope} still forces finite support by injectivity on the reduced space (\cref{prop:mat_eq}), completing the proof (\cref{fig:lindblad_semi}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_lindblad_semicircle.pdf}
+\caption{\textbf{(a)} Log-derivative slopes $\operatorname{Re}R'(d)$ and $|\operatorname{Im}R'(d)|$ on the semicircle $d\in[0,1/2]$ at $u=5.5, c=0.72$ versus the \cref{lem:R_bounds} bounds $1.5$ and $0.47$. \textbf{(b)} Partial Hilbert--Schmidt norm of $K_{\mathrm{sc}}$ versus the analytic ceiling $1.75$ and diagonal floor $2\operatorname{Re}R'(0+)\ge 1.84$ establishing $H\succ 0$ in \cref{thm:semicircle}.}
+\label{fig:lindblad_semi}
+\end{figure}
+
+\subsection{Ten-site ordered-sum reversal and local perturbation stability}\label{sec:obs_local}
+
+\begin{proposition}[Ordered-sum reversal at low flux]\label{prop:reversal}
+There exist $0<\theta<\arccos(2/3)$ and real rank-one positive masses at ten equally spaced sites on $\T_1$ in ten channels such that all ten binding momenta exceed $11/2$ and
+\begin{equation}\label{eq:reversal}
+S_8\bigl(T(q_9)\bigr) < S_8\bigl(T(q_8)\bigr),
+\end{equation}
+where $q_j=L\kappa_j$. Hence an individual telescoping summand in~\eqref{eq:telescope} can be strictly negative when $c>2/3$.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:revaux}Work first at the auxiliary phase $\theta=0$ with $u>0$, $F_u^0(d):=\cosh(u(1/2-d))/\cosh(u/2)$, and $w_0(u):=2u\tanh(u/2)$ on sites $j/10$ ($0\le j<10$). On $[0,1/2]$, \phantomsection\label{nt:R0d}$R_0(d):=-\partial_U\log F_U^0(d)=d+\frac{2(1/2-d)}{e^{2U(1/2-d)}+1}-\frac{1}{e^U+1}$. In its even discrete Fourier transform at mode $2$, the linear term $d$ cancels by antipodal pairing ($d+(1/2-d)=1/2$), the constant cancels, and the leading exponential contribution comes from $d=0.4,0.6$ as $0.4\cos(2\pi/5)/(e^{U/5}+1)+O(e^{-2U/5})>0$ for sufficiently large $U$.
+
+\leavevmode\phantomsection\label{nt:Pm2Bij}Let $P_{\mathrm{m2}}$ be the real orthogonal projection onto discrete Fourier modes $\pm 2$ (entries $\cos(4\pi(i-j)/10)/5$), and define the positive-definite circulant Gram matrix $B_{ij}:=w_0(U)(\delta_{ij}+\delta-\eta (P_{\mathrm{m2}})_{ij})/F_U^0((i-j)/10)$ for small $\delta,\eta>0$. At $u=U$, $T(U)/w_0(U)$ has eigenvalues $1+10\delta$ on mode $0$, $1-\eta$ on $P_{\mathrm{m2}}$, and $1$ on the remaining seven modes. At $\eta=0$, the $u$-derivative of the two eigenvalues on $P_{\mathrm{m2}}$ at $U$ equals $-w_0(U)\delta$ times the strictly positive mode-$2$ Fourier coefficient of $R_0$, hence remains strictly negative on a neighborhood of $U$ for all sufficiently small $\eta>0$. Since $T(u)/w_0(u)$ strictly decreases in quadratic forms, for small $\eta>0$ we have $q_8=U$ and $11/2<U-\varepsilon<q_9=q_{10}<U$, with the bottom two eigenvalues at $q_9$ lying on $P_{\mathrm{m2}}$ and strictly larger than at $U$. Subtracting from the constant trace yields $S_8(T(q_9))<S_8(T(q_8))$ at $\theta=0$. Perturbing $\theta$ to sufficiently small positive values preserves all strict inequalities by continuity of finite-dimensional eigenvalues and crossing brackets (\cref{fig:tensite_rev}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_tensite_reversal.pdf}
+\caption{\textbf{(a)} Equally spaced ten-site ring $x_j=j/10$ colored by mode-$\pm 2$ polarity $\operatorname{sgn}\cos(4\pi j/10)$ in \cref{prop:reversal}. \textbf{(b)} Ordered eigenvalue sum $S_8(T(u))-S_8(T(q_8))$ across $u\in[q_9,q_8]$ at the numerical witness ($U=11.5,\delta=0.002,\eta=1.5\times 10^{-5},a=10^{-4}$), exhibiting a strict negative telescoping increment ($-2.69\times 10^{-8}$) while total deficit remains $+0.02454$.}
+\label{fig:tensite_rev}
+\end{figure}
+
+\begin{proposition}[Second-order stability near orthogonal polarizations]\label{prop:local}
+Fix $L=1$, any nonintegral flux, finitely many distinct sites $x_1,\dots,x_K\in\T_1$, and supercritical masses $m_i>W_c(0)$. Let one rank-one term sit at each site with Gram matrix $B=\operatorname{diag}(m_i)+\epsilon C$ ($C=C^*$, $C_{ii}=0$, $\|C\|\le 1$, allowing complex polarizations). For $x>W_c(0)$, set $f_{ij}(x):=|F_{W_c^{-1}(x)}(x_i-x_j)|^2$ and let $f_{ij}[x,y]$ be its divided difference ($f_{ij}'(x)$ at $x=y$). Then as $\epsilon\to 0$,
+\begin{equation}\label{eq:local_exp}
+\sum_{j=1}^K W_c(\kappa_j) = \sum_{i=1}^K m_i + \epsilon^2\sum_{i<j}|C_{ij}|^2 f_{ij}[m_i,m_j] + O(|\epsilon|^3),
+\end{equation}
+uniformly in $C$. Every divided difference $f_{ij}[m_i,m_j]$ is strictly negative except for antipodes at half flux (where it vanishes). In particular,~\eqref{eq:Wc_bound} holds in a neighborhood of every such orthogonal configuration for arbitrary finite support.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:fijAij}Set $D_{\mathrm{m}}:=\operatorname{diag}(m_i)$ and $A_{ij}(x):=C_{ij}F_{W_c^{-1}(x)}(x_i-x_j)$; because $G_u(0)$ strictly decreases in $u>0$ by its positive mode sum~\eqref{eq:Green}, its reciprocal $W_c(u)=1/G_{u/L}(0)$ is smooth with strictly positive derivative on $(0,\infty)$, so $A_{ij}(x)$ is smooth on a compact neighborhood of $\{m_i\}$ inside $(W_c(0),\infty)$. For small $\epsilon$, $B\succ 0$ and the zero-energy operator exceeds $W_c(0)I$, giving exactly $K$ negative levels, each charge $W_c(\kappa_j)$ within $O(|\epsilon|)$ of its ordered $m_i$.
+
+Fix a distinct mass value $\alpha$ with index block $I_{\mathrm{blk}}$ and complement $J_{\mathrm{blk}}$, and write $x=\alpha+y$ ($|y|\le K_0|\epsilon|$). Schur-eliminating $J_{\mathrm{blk}}$ in $D_{\mathrm{m}}+\epsilon A(x)-xI$ leaves $\epsilon A_{I_{\mathrm{blk}}I_{\mathrm{blk}}}+\epsilon^2 H_{\mathrm{sc}}-y(I-\epsilon A'_{I_{\mathrm{blk}}I_{\mathrm{blk}}})+O(|\epsilon|^3)$ with $H_{\mathrm{sc}}:=A_{I_{\mathrm{blk}}J_{\mathrm{blk}}}(\alpha I-D_{\mathrm{m},J_{\mathrm{blk}}})^{-1}A_{J_{\mathrm{blk}}I_{\mathrm{blk}}}$. Symmetrizing by $(I-\epsilon A'_{I_{\mathrm{blk}}I_{\mathrm{blk}}})^{-1/2}=I+\frac{1}{2}\epsilon A'_{I_{\mathrm{blk}}I_{\mathrm{blk}}}+O(\epsilon^2)$ preserves the positive inertia and shows that the charge shifts in $I_{\mathrm{blk}}$ match the eigenvalues of $Z_{\mathrm{blk}}:=\epsilon A_{I_{\mathrm{blk}}I_{\mathrm{blk}}}+\epsilon^2[H_{\mathrm{sc}}+\frac{1}{2}(A'_{I_{\mathrm{blk}}I_{\mathrm{blk}}}A_{I_{\mathrm{blk}}I_{\mathrm{blk}}}+A_{I_{\mathrm{blk}}I_{\mathrm{blk}}}A'_{I_{\mathrm{blk}}I_{\mathrm{blk}}})]$ up to $O(|\epsilon|^3)$. Summing $\Tr(Z_{\mathrm{blk}})$ over distinct blocks kills the $O(\epsilon)$ term and yields~\eqref{eq:local_exp}. By the modulus formula in \cref{sec:allwc}, $|F_u(d)|^2$ strictly decreases in $u$ for every $d\in(0,1)$ except $(c=-1,d=1/2)$, where it is zero. Removing those decoupled antipodal entries and normalizing the remaining off-diagonal $C$ makes the quadratic coefficient strictly negative and dominant over $O(|\epsilon|^3)$.
+\end{proof}
+
+\section{Numerical verification and rotating \texorpdfstring{${}^6\mathrm{Li}$}{6Li} optical-ring spectroscopy}\label{sec:optics}
+
+All numerical verifications and experimental forecasts below are reproduced by the script \texttt{code/verify\_and\_plot.py}, with full output stored in \texttt{code/verification\_summary.json}.
+
+\subsection{Random matrix checks and Proposition~\ref{prop:reversal} numerics}\label{sec:num_checks}
+Using the exact Green matrix~\eqref{eq:Green} and bracketed root finding on $B_t B_t^*$, \texttt{code/verify\_and\_plot.py} evaluates:
+\begin{itemize}
+\item $120$ random $3$-component complex matrix configurations at half flux ($2$--$6$ sites, maximum ratio to~\eqref{eq:thm1} equal to $0.99122642$, zero violations of~\eqref{eq:thm1},~\eqref{eq:thm2}, or~\eqref{eq:energy_N}; \cref{fig:envelopes}(a));
+\item $120$ random $3$-component real configurations at quarter flux (maximum ratio $0.99942220$) and across general fluxes $a\in(0.02,0.49)$ (maximum ratio to~\eqref{eq:Wc_bound} for $c\le 2/3$: $0.99348500$; maximum ratio to~\eqref{eq:allflux} across all fluxes: $0.98257290$; \cref{fig:allflux_join}(a));
+\item $60$ deep low-flux ($a\in(0.01,0.13)$) $3$-site real configurations with $L\kappa_1>5.5$ (maximum ratio $0.99899697$) and $60$ deep $6$-site semicircle real configurations with $L\kappa_1>5.5$ (maximum ratio $0.92870941$);
+\item the exact antipodal scalar pair $(m_1,m_2)=(7,11)$ at $a=1/2$ (\cref{fig:envelopes}(b)), giving $L\kappa_1=5.45308726$, $L\kappa_2=3.23488249$, and cost $18.00000000$;
+\item a numerical witness for the ten-site reversal of \cref{prop:reversal} at $U=11.5,\delta=0.002,\eta=1.5\times 10^{-5},a=10^{-4}$ (\cref{fig:tensite_rev}(b)), where $\lambda_{\min}(B)=8.73418$, $q_8=11.49997908758$, $q_9=11.49983483652$, $S_8(T(q_9))-S_8(T(q_8))=-2.6936\times 10^{-8}<0$, while the total deficit remains strictly positive ($0.02454227$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_flux_scan.pdf}
+\caption{\textbf{(a)} Predicted binding frequencies $|E_1|/h_{\mathrm{P}}$ and $|E_2|/h_{\mathrm{P}}$ across reduced flux $a\in[1/4,1/2]$ for two antipodal wrapped Gaussians ($\sigma=0.55\,\mu\mathrm{m}$, $m_1=7,m_2=11$) in a $4\,\mu\mathrm{m}$-radius ${}^6\mathrm{Li}$ ring. \textbf{(b)} Normalized weighted fraction $F_a$ (\cref{thm:allwc}) and unweighted fraction $2\sum_j q_j/m_*$ with forecast $\pm 1\sigma$ uncertainty band.}
+\label{fig:flux}
+\end{figure}
+
+\subsection{Proposed rotating \texorpdfstring{${}^6\mathrm{Li}$}{6Li} optical-ring spectroscopy}\label{sec:spectroscopy}
+\leavevmode\phantomsection\label{nt:li6}Consider a quasi-one-dimensional ring of radius $R_0=4.00\,\mu\mathrm{m}$ ($L=25.133\,\mu\mathrm{m}$) loaded with noninteracting spin-polarized ${}^6\mathrm{Li}$ atoms ($D_{\mathrm{Li}}:=C_{\mathrm{kin}}/h_{\mathrm{P}}=840.18\,\mathrm{Hz}\,\mu\mathrm{m}^2$, Planck constant $h_{\mathrm{P}}$, frequency unit $f_L:=D_{\mathrm{Li}}/L^2=1.33013\,\mathrm{Hz}$; compare~\cite{Cai22,Murmann15,Lebrat19} for related ring and microtrap hardware). Rotating an attractive optical well pattern at angular frequency $|\Omega|/(2\pi)=2a D_{\mathrm{Li}}/R_0^2$ induces reduced flux $a$ (half flux at $52.511\,\mathrm{Hz}$).
+
+\emph{Two antipodal wrapped Gaussians ($m_1=7,m_2=11$, $\sigma=0.55\,\mu\mathrm{m}$).} \leavevmode\phantomsection\label{nt:specmat}Writing $A_i=\int V_i\,dx/h_{\mathrm{P}}$ and $m_i=A_i L/D_{\mathrm{Li}}$, the dimensionless plane-wave matrix is $H_{nn'}=[2\pi(n+a)]^2\delta_{nn'}-e^{-2\pi^2(n-n')^2(\sigma/L)^2}[7+11(-1)^{n-n'}]$. Compressing to the seven modes $|n|\le 3$ yields two strictly negative eigenvalues across a $26\times 25$ grid of $(a,\sigma)\in[1/4,1/2]\times[0.16,1.12]\,\mu\mathrm{m}$ (checked in \texttt{code/verify\_and\_plot.py}; at $a=1/2$, the two-mode compression $n=0,-1$ already suffices), while imposing zeros at both well centers bounds the potential form by $18\sqrt{2/\pi}(\sigma/L)<0.65$ times the kinetic form, proving analytically that \emph{at most two} negative levels exist for all $\sigma\le 1.12\,\mu\mathrm{m}$ (hence exactly two across the scan). Truncating to $|n|\le P$ converges to $<10^{-6}\,\mathrm{Hz}$ by $P=48$ ($E_1/h_{\mathrm{P}}=-30.9358\,\mathrm{Hz}$, $E_2/h_{\mathrm{P}}=-11.2312\,\mathrm{Hz}$ at $a=1/2$). Setting $q_j:=L\sqrt{y_j/D_{\mathrm{Li}}}$ ($y_j=|E_j|/h_{\mathrm{P}}$) and $m_*:=m_1+m_2=18$, \cref{fig:flux}(b), \cref{fig:spectroscopy}(a), and \cref{tab:spec} report the winding-corrected statistic $F_a:=m_*^{-1}\sum_j W_c(q_j/L)L\le 1$ (with forecast $1\sigma$ uncertainty $\approx 0.0104$ assuming independent $0.25\,\mathrm{Hz}$ line fits, $0.5\%$ on $L$, $1.5\%$ per area, and $0.002$ on flux). At $a=1/2$, the filled-pair grand energy $-42.17\,h_{\mathrm{P}}\,\mathrm{Hz}$ sits well above the mass-only floor $-107.69\,h_{\mathrm{P}}\,\mathrm{Hz}$ and the sharper two-level bound~\eqref{eq:energy_N} of $-64.94\,h_{\mathrm{P}}\,\mathrm{Hz}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_width_semicircle.pdf}
+\caption{\textbf{(a)} Half-flux Gaussian width scan ($\sigma\in[0.16,1.12]\,\mu\mathrm{m}$ at fixed areas $m_1=7,m_2=11$) showing the weighted statistic $F_{1/2}$ (\cref{thm:halfqtr,thm:allwc}) approaching the rigorous ceiling $1$ as $\sigma\to 0$; the marker with vertical error bar at $\sigma=0.55\,\mu\mathrm{m}$ shows the nominal forecast $F_{1/2}=0.9048\pm 0.0104$ ($\pm 1\sigma$). \textbf{(b)} Compact $\cos^4$ semicircle wells at low flux $a=0.08$ ($m_1=20,m_2=14$, separation $0.35L$), where both binding levels exceed the join $L\kappa=5.5$ ($40.24\,\mathrm{Hz}$) and test \cref{thm:semicircle}.}
+\label{fig:spectroscopy}
+\end{figure}
+
+\emph{Deep compact $\cos^4$ wells on a semicircle ($a=0.08$, \cref{thm:semicircle}).} \leavevmode\phantomsection\label{nt:pbw}Placing two compact profiles $p_{b_{\mathrm{w}}}(x)=\frac{4}{3b_{\mathrm{w}}}\cos^4(\pi x/(2b_{\mathrm{w}}))\1_{|x|\le b_{\mathrm{w}}}$ with $(m_1,m_2)=(20,14)$ at separation $0.35L$ and half-widths $b_{\mathrm{w}}\in[1.10,1.80]\,\mu\mathrm{m}$ confines the entire potential to a closed semicircle ($0.35L+3.60\,\mu\mathrm{m}<L/2$). Both negative levels lie strictly above the join $L\kappa=5.5$ ($40.24\,\mathrm{Hz}$), probing the deep-level semicircle regime of \cref{thm:semicircle} (\cref{fig:spectroscopy}(b) and \cref{tab:spec}).
+
+\begin{table}[t]
+\centering
+\caption{Rotating ${}^6\mathrm{Li}$ optical-ring predictions ($R_0=4.00\,\mu\mathrm{m}$) for the two-well flux scan ($\sigma=0.55\,\mu\mathrm{m}$, $m_1=7,m_2=11$) and the deep semicircle $\cos^4$ scan ($a=0.08$, $m_1=20,m_2=14$).}
+\label{tab:spec}
+{\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Protocol & Setting & $|E_1|/h_{\mathrm{P}}$ (Hz) & $|E_2|/h_{\mathrm{P}}$ (Hz) & Weighted $F_a$ & Unw.\ / $L\kappa_2$ \\
+\midrule
+Flux scan & $a=1/4$ ($26.256$\,Hz) & $33.54$ & $4.94$ & $0.7815$ & $0.7721$ (unw.) \\
+Flux scan & $a=3/8$ ($39.383$\,Hz) & $31.81$ & $9.36$ & $0.8764$ & $0.8381$ (unw.) \\
+Flux scan & $a=1/2$ ($52.511$\,Hz) & $30.94$ & $11.23$ & $0.9048$ & $0.8587$ (unw.) \\
+Semicircle ($a=0.08$) & $b_{\mathrm{w}}=1.10\,\mu\mathrm{m}$ & $106.03$ & $48.76$ & $0.8798$ & $L\kappa_2=6.0546$ \\
+Semicircle ($a=0.08$) & $b_{\mathrm{w}}=1.50\,\mu\mathrm{m}$ & $99.13$ & $45.09$ & $0.8484$ & $L\kappa_2=5.8222$ \\
+Semicircle ($a=0.08$) & $b_{\mathrm{w}}=1.80\,\mu\mathrm{m}$ & $94.67$ & $42.54$ & $0.8267$ & $L\kappa_2=5.6552$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Full winding inequality~\eqref{eq:Wc_bound} on unrestricted supports at low flux ($c>2/3$) and deep levels ($L\kappa_j>11/2$).} \cref{thm:allflux} resolves the sharp linear constant~\eqref{eq:allflux} globally and~\eqref{eq:Wc_bound} for $L\kappa_1\le 11/2$, while \cref{thm:threesite,thm:semicircle} establish~\eqref{eq:Wc_bound} at arbitrary depth on $\le 3$ sites or any closed semicircle. \cref{prop:obstruction} locates the positivity boundary of the specific $(1\pm c)/2$-averaged pair~\eqref{eq:avg_pair}, and \cref{prop:reversal} shows that an individual telescoping increment of $S_j(T(u))$ can be strictly negative when $c$ is close to $1$, even though the total deficit remained positive in every numerical test. Determining the exact threshold in $c$ for~\eqref{eq:Wc_bound} on arbitrary real symmetric measures remains open.
+\item \emph{Sharp single-twist half-moment constant for complex Hermitian matrix measures away from half flux.} At half flux ($c=-1$), \cref{thm:halfqtr} allows arbitrary complex Hermitian matrices because the kernel ratio $R_{\mathrm{hf}}$ is real and periodic. For $a\notin\frac{1}{2}\Z$, the reflected term in~\eqref{eq:Tprime} uses coordinatewise complex conjugation $\overline{T}$ (isospectral to $T$ for real symmetric measures); determining the sharp single-twist constant for general complex Hermitian matrices at $a\notin\frac{1}{2}\Z$ remains open.
+\end{enumerate}
+
+\clearpage
+\section*{Code and data availability}
+The verification and figure-generation script (\texttt{code/verify\_and\_plot.py}) and its output (\texttt{code/verification\_summary.json}) are available at \url{https://github.com/yspennstate/magnetic-ring-lieb-thirring}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. No external datasets are used, and the mathematical proofs do not depend on numerical computation.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026) drafted the mathematical proofs and the rotating-ring spectroscopy model. A Gemini agent (Google, Antigravity, \texttt{gemini-4-neon-xhigh}, 24 December 2026) implemented and ran the independent numerical verification and eight-figure generation script (\texttt{code/verify\_and\_plot.py}), checked arXiv and Crossref references, and prepared the LaTeX manuscript and linked notation table. Three independent Claude agents (Anthropic, \texttt{claude-sonnet-5-6}, high reasoning effort, 24--25 December 2026) conducted separate audits: two performed blind mathematical proof and edge-case reads, and a third performed a style, figure-legibility, citation, and release-compliance check. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Cai22} Y.~Cai, D.~G.~Allman, P.~Sabharwal, and K.~C.~Wright, Persistent currents in rings of ultracold fermionic atoms, \emph{Phys.\ Rev.\ Lett.} \textbf{128} (2022), 150401. arXiv:2104.02218v2.
+
+\bibitem{DELL18} J.~Dolbeault, M.~Esteban, A.~Laptev, and M.~Loss, Magnetic rings, \emph{J.\ Math.\ Phys.} \textbf{59} (2018), 051504. arXiv:1801.03810v2.
+
+\bibitem{FGL21} R.~L.~Frank, D.~Gontier, and M.~Lewin, The periodic Lieb--Thirring inequality, in \emph{Partial Differential Equations, Spectral Theory, and Mathematical Physics}, EMS Ser.\ Congr.\ Rep.\ \textbf{18}, EMS Press, Berlin, 2021, pp.~135--154. DOI: 10.4171/ecr/18-1/8. arXiv:2010.02981v2.
+
+\bibitem{FHJN21} R.~L.~Frank, D.~Hundertmark, M.~Jex, and P.~T.~Nam, The Lieb--Thirring inequality revisited, \emph{J.\ Eur.\ Math.\ Soc.} \textbf{23} (2021), 2583--2600. arXiv:1808.09017v1.
+
+\bibitem{FI26} R.~L.~Frank and P.~Ivanisvili, The sharp Lieb--Thirring inequality in two dimensions at small exponents, arXiv:2612.36743v1 (2026).
+
+\bibitem{GO94} G.~V.~Galunov and V.~L.~Oleinik, Exact inequalities for norms of intermediate derivatives of quasiperiodic functions, \emph{Math.\ Notes} \textbf{56} (1994), 1300--1303. DOI: 10.1007/BF02266699.
+
+\bibitem{HLW00} D.~Hundertmark, A.~Laptev, and T.~Weidl, New bounds on the Lieb--Thirring constants, \emph{Invent.\ Math.} \textbf{140} (2000), 693--704. math-ph/9906013v1.
+
+\bibitem{HLT98} D.~Hundertmark, E.~H.~Lieb, and L.~E.~Thomas, A sharp bound for an eigenvalue moment of the one-dimensional Schr\"odinger operator, \emph{Adv.\ Theor.\ Math.\ Phys.} \textbf{2} (1998), 719--731. math-ph/9806012v2.
+
+\bibitem{IL23} A.~Ilyin and A.~Laptev, Magnetic Lieb--Thirring inequalities on the torus, arXiv:2305.20023v1 (2023).
+
+\bibitem{ILLZ15} A.~Ilyin, A.~Laptev, M.~Loss, and S.~Zelik, One-dimensional interpolation inequalities, Carlson--Landau inequalities and magnetic Schr\"odinger operators, \emph{Int.\ Math.\ Res.\ Not.\ IMRN} \textbf{2016} (2016), 1190--1222. arXiv:1502.01572v1.
+
+\bibitem{LRS22} A.~Laptev, L.~Read, and L.~Schimmer, Calogero type bounds in two dimensions, \emph{Arch.\ Ration.\ Mech.\ Anal.} \textbf{245} (2022), 1491--1505. arXiv:2111.13629v1.
+
+\bibitem{LS21} A.~Laptev and L.~Schimmer, A Sharp Lieb--Thirring Inequality for Functional Difference Operators, \emph{SIGMA} \textbf{17} (2021), 105. arXiv:2109.05465v3.
+
+\bibitem{Lebrat19} M.~Lebrat, S.~H\"ausler, P.~Fabritius, D.~Husmann, L.~Corman, and T.~Esslinger, Quantized conductance through a spin-selective atomic point contact, \emph{Phys.\ Rev.\ Lett.} \textbf{123} (2019), 193605. arXiv:1902.05516v2.
+
+\bibitem{Murmann15} S.~Murmann, A.~Bergschneider, V.~M.~Klinkhamer, G.~Z\"urn, T.~Lompe, and S.~Jochim, Two Fermions in a double well: Exploring a fundamental building block of the Hubbard model, \emph{Phys.\ Rev.\ Lett.} \textbf{114} (2015), 080402. arXiv:1410.8784v2.
+
+\bibitem{Pet26} J.~W.~Peteranderl, Sharp Lieb--Thirring inequalities via compensated dimensional lifting, arXiv:2612.37724v1 (2026).
+
+\bibitem{RS26} L.~Read and M.~R.~Schulz, The sharp one-dimensional Lieb--Thirring inequality for the sum of eigenvalues, arXiv:2609.10478v2 (2026).
+
+\bibitem{Saf25} O.~Safronov, Spectral theory of Schr\"odinger operators with potentials that are measures supported on $\mathbb{N}$, arXiv:2509.20320v1 (2025).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.13\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.19\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\T_L$, $L$, $a$, $z$, $\theta$, $c$ & Magnetic ring $\R/L\Z$, circumference, nonintegral flux, boundary phase $e^{2\pi i a}$, angle $2\pi\dist(a,\Z)$, and $\cos\theta$ & \cref{sec:model} & Def., \hyperref[nt:ring]{p.~\pageref*{nt:ring}} \\[6pt]
+$\mu$, $r$, $M$ & Positive finite $r\times r$ Hermitian matrix measure, matrix size, and total trace mass $\tr\mu(\T_L)$ & \cref{sec:model} & Def., \hyperref[nt:meas]{p.~\pageref*{nt:meas}} \\[6pt]
+$Q[u]$ & Twisted Schr\"odinger quadratic form on $H^1(\T_L;\C^r)$ & \cref{sec:model} & (\ref*{eq:form}), \hyperref[eq:form]{p.~\pageref*{eq:form}} \\[6pt]
+$E_j$, $\kappa_j$, $N$ & Strictly negative eigenvalues $-\kappa_j^2$, decreasing binding momenta $\kappa_j>0$, and negative level count & \cref{sec:model} & Def., \hyperref[nt:kappaj]{p.~\pageref*{nt:kappaj}} \\[6pt]
+$W_c(t)$, $t$, $k(a)$ & Exact winding-corrected weight $2t(\cosh(Lt)-c)/\sinh(Lt)$, spectral momentum parameter $t>0$, and sharp one-state flux constant & \cref{sec:model} & (\ref*{eq:Wc_def}), \hyperref[eq:Wc_def]{p.~\pageref*{eq:Wc_def}} \\[6pt]
+$b$, $w_b(t)$ & Effective half/quarter-flux length ($L/2$ or $L$) and weight $2t\coth(bt)$ & \cref{sec:model} & Def., \hyperref[nt:wb]{p.~\pageref*{nt:wb}} \\[6pt]
+$K_b(s)$, $K_c(s)$ & Thresholded inverses of $w_b$ and $W_c$ (zero at and below threshold) & \cref{sec:model} & Def., \hyperref[nt:Kb]{p.~\pageref*{nt:Kb}} \\[6pt]
+$\gamma$ & Eigenvalue-moment exponent ($\gamma\ge 1/2$) in fixed-mass envelopes & \cref{sec:mainthms} & Thm.~\ref*{thm:envelope}, \hyperref[thm:envelope]{p.~\pageref*{thm:envelope}} \\[6pt]
+$S$ & Total half-moment sum $\sum_{j=1}^N\kappa_j$ in the trace-concentration bound & \cref{sec:mainthms} & Cor.~\ref*{cor:conc}, \hyperref[nt:Sconc]{p.~\pageref*{nt:Sconc}} \\[6pt]
+$t_*$, $X$, $P_x$ & Extremal momentum $L^{-1}\operatorname{arcosh}(1/c)$, finite atomic support, and orthogonal projections at equality & \cref{sec:mainthms} & Thm.~\ref*{thm:allflux}, \hyperref[thm:allflux]{p.~\pageref*{thm:allflux}} \\[6pt]
+$s_0$ & Low-flux join momentum $11/2$ in circumference units & \cref{sec:mainthms} & (\ref*{eq:join_bound}), \hyperref[nt:sjoin]{p.~\pageref*{nt:sjoin}} \\[6pt]
+$\nu$, $W$, $\mathcal{H}$, $J$ & Trace measure $\tr\mu$, Radon--Nikodym matrix density, Hilbert space $L^2(\T_L,d\nu;\C^r)$, and embedding $W^{1/2}$ & \cref{sec:bs_half} & Def., \hyperref[nt:nuW]{p.~\pageref*{nt:nuW}} \\[6pt]
+$u$ & Trial function $u=(D_z+t^2)^{-1/2}f$ in twisted $H^1(\T_L;\C^r)$ & \cref{sec:bs_half} & Def., \hyperref[nt:DzBt]{p.~\pageref*{nt:DzBt}} \\[6pt]
+$D_z$, $p_n$, $B_t$ & Free twisted Laplacian, shifted momenta $2\pi(n+a)/L$, and compact operator $J(D_z+t^2)^{-1/2}$ & \cref{sec:bs_half} & Def., \hyperref[nt:DzBt]{p.~\pageref*{nt:DzBt}} \\[6pt]
+$G_t(d)$ & Free twisted Green function on $\T_L$ at energy $-t^2$ & \cref{sec:bs_half} & (\ref*{eq:Green}), \hyperref[nt:Green]{p.~\pageref*{nt:Green}} \\[6pt]
+$T_t$, $R_{\mathrm{hf}}$, $h_{\mathrm{hf}}$, $c_n$ & Normalized trace-$M$ operator $B_t B_t^*/G_t(0)$, half-flux kernel ratio, auxiliary sinh ratio, and positive Fourier weights & \cref{sec:bs_half} & Def., \hyperref[nt:Tt]{p.~\pageref*{nt:Tt}} \\[6pt]
+$U_n$ & Multiplication unitary by $e^{2\pi i n x/L}$ on $\mathcal{H}$ & \cref{sec:bs_half} & Def., \hyperref[nt:Un]{p.~\pageref*{nt:Un}} \\[6pt]
+$S_j(T)$, $\lambda_i(T)$ & Ordered sum of the $j$ largest eigenvalues of positive compact operator $T$ & \cref{sec:bs_half} & (\ref*{eq:telescope}), \hyperref[nt:Sj]{p.~\pageref*{nt:Sj}} \\[6pt]
+$C_{\mathrm{kin}}$, $\rho(x)$, $R_{\rho}$ & Physical kinetic unit $\hbar^2/(2m)$, one-body density matrix, and peak eigenvalue density & \cref{sec:half_cons} & (\ref*{eq:filled}), \hyperref[nt:Cphys]{p.~\pageref*{nt:Cphys}} \\[6pt]
+$A_x$ & Matrix mass $\mu(\{x\})$ of a point atom at site $x\in\T_L$ & \cref{sec:half_cons} & Prop.~\ref*{prop:mat_eq}, \hyperref[prop:mat_eq]{p.~\pageref*{prop:mat_eq}} \\[6pt]
+$a_0$, $\delta$, $c_{\mathrm{det}}$ & Reference flux ($1/2$ or $1/4$), flux detuning $a-a_0$, and detuned-flux comparison factor & \cref{sec:half_cons} & Prop.~\ref*{prop:detuned}, \hyperref[nt:cdet]{p.~\pageref*{nt:cdet}} \\[6pt]
+$g_{\mathrm{ex}}(x)$ & Concave excess weight $w_b(\sqrt{x})-2/b$ in the $N$-level energy bound & \cref{sec:half_cons} & Cor.~\ref*{cor:energy_N}, \hyperref[nt:gex]{p.~\pageref*{nt:gex}} \\[6pt]
+$u$, $T(u)$, $F_u(d)$, $f$, $g$ & Dimensionless momentum $Lt$, normalized operator $T_{u/L}$, and normalized Green kernel $f+zg$ & \cref{sec:allwc} & Def., \hyperref[nt:uF]{p.~\pageref*{nt:uF}} \\[6pt]
+$h$, $D$, $D_*$, $H$, $H_+$, $K_{\mathrm{ker}}$, $E_{\mathrm{ker}}$ & Hyperbolic cotangent/tangent auxiliary kernel functions in the differential identity & \cref{sec:allwc} & Def., \hyperref[nt:hDEH]{p.~\pageref*{nt:hDEH}} \\[6pt]
+$A$, $B$, $A_\pm$, $b_\pm$, $b$ & Periodic and $z^2$-twisted multiplier functions solving $\partial_u F_u=AF_u+B\overline{F_u}$ & \cref{sec:allwc} & (\ref*{eq:diff_F}), \hyperref[eq:diff_F]{p.~\pageref*{eq:diff_F}} \\[6pt]
+$p(x)$, $y$ & Positive decreasing curvature kernel $h''(x)$ and rescaled frequency variable $|q|l$ or $|q|r$ & \cref{sec:allwc} & (\ref*{eq:layer}), \hyperref[nt:pcurv]{p.~\pageref*{nt:pcurv}} \\[6pt]
+$\epsilon$ & Alternating Fourier sign $(-1)^n$ in the periodic coefficient integrals (distinct from the coupling amplitude $\epsilon$ in \cref{sec:obs_local}) & \cref{sec:allwc} & Def., \hyperref[nt:epssign]{p.~\pageref*{nt:epssign}} \\[6pt]
+$P_{\mathrm{ref}}$ & Reflected Fourier test profile in the layer positivity proof & \cref{sec:allwc} & Def., \hyperref[nt:Pref]{p.~\pageref*{nt:Pref}} \\[6pt]
+$a_n$, $b_n$, $V_n$ & Periodic and reflected Fourier weights and twisted multiplication unitaries $e^{i(2\theta+2\pi n)x/L}$ & \cref{sec:allwc} & (\ref*{eq:Tprime}), \hyperref[nt:Vn]{p.~\pageref*{nt:Vn}} \\[6pt]
+$G(x)$ & Diagonal Green function $G_{\sqrt{x}}(0)$ as a function of energy & \cref{sec:allwc} & Def., \hyperref[nt:Gzero]{p.~\pageref*{nt:Gzero}} \\[6pt]
+$m$, $w(u)$ & Rescaled total mass $ML$ and rescaled winding weight $LW_c(u/L)$ & \cref{sec:allflux} & Def., \hyperref[nt:mw]{p.~\pageref*{nt:mw}} \\[6pt]
+$C_q$ & Half-frequency cosine $\cos(q/2)$ in the reflected integral & \cref{sec:allflux} & Def., \hyperref[nt:Cq]{p.~\pageref*{nt:Cq}} \\[6pt]
+$J_u(q)$, $\Phi(y)$, $T_{\mathrm{tail}}$ & Reflected Fourier bracket integral, cosine transform $y^2/\sinh^2 y$, and tail mass $1-h'(1)$ & \cref{sec:allflux} & (\ref*{eq:cosine_tr}), \hyperref[eq:cosine_tr]{p.~\pageref*{eq:cosine_tr}} \\[6pt]
+$H_v(d)$, $\mathcal{T}(u)$, $D_{\mathrm{sw}}(v)$, $I_{\mathrm{sw}}(v)$ & Switched deep-level kernel $F_{s_0}(d)e^{-v|d|}$, evaluation operator, Fourier lower bound, and exponential integral & \cref{sec:allflux} & (\ref*{eq:Dv}), \hyperref[nt:Hv]{p.~\pageref*{nt:Hv}} \\[6pt]
+$F_{s_0}$, $B_0$ & Join kernel $F_{s_0}(d)$ and its exponential expansion coefficient & \cref{sec:allflux} & Def., \hyperref[nt:F0B0]{p.~\pageref*{nt:F0B0}} \\[6pt]
+$d_\theta(u)$ & Piecewise continuous weight combining $w(u)$ ($u\le s_0$) and $D_{\mathrm{sw}}(u-s_0)$ ($u>s_0$) & \cref{sec:allflux} & (\ref*{eq:dtheta_sum}), \hyperref[nt:dtheta]{p.~\pageref*{nt:dtheta}} \\[6pt]
+$R(d)$ & Periodic logarithmic derivative $-\partial_u F_u(d)/F_u(d)$ & \cref{sec:lindblad} & Lem.~\ref*{lem:R_bounds}, \hyperref[nt:Rlog]{p.~\pageref*{nt:Rlog}} \\[6pt]
+$t$, $r_+$, $r_-$ & Complementary distance $1/2-d$ (distinct from momentum $t$ in \cref{sec:model}) and convex-combination lower bounds for $\operatorname{Re}R(d)$ & \cref{sec:lindblad} & Lem.~\ref*{lem:R_bounds}, \hyperref[nt:trpm]{p.~\pageref*{nt:trpm}} \\[6pt]
+$\rho_u$, $\zeta$, $\phi$, $C_0$, $S_0$, $e_0$ & Auxiliary exponential $e^{-u}$, rotated phase $\zeta=e^{i\phi}$, its cosine/sine, and logarithmic phase derivative & \cref{sec:lindblad} & Def., \hyperref[nt:zetaphi]{p.~\pageref*{nt:zetaphi}} \\[6pt]
+$y$, $D_0$ & Rescaled log-derivative coordinate $2ut$ and denominator $\cosh y+C_0$ & \cref{sec:lindblad} & Def., \hyperref[nt:yD0]{p.~\pageref*{nt:yD0}} \\[6pt]
+$H_{ij}$, $D_\alpha$, $J_0$, $K_{\mathrm{sc}}$ & Positive-definite site kernel matrix, Lindblad jump diagonals, phase diagonal, and semicircle second-derivative kernel $R''$ & \cref{sec:lindblad} & (\ref*{eq:lindblad}), \hyperref[nt:Hmat]{p.~\pageref*{nt:Hmat}} \\[6pt]
+$w$, $Z$, $T_0$ & Shifted semicircle coordinate $u(1/2-d)$, complex argument $w-i\phi/2$, and hyperbolic tangent $\tanh Z$ & \cref{sec:lindblad} & (\ref*{eq:HS_bound}), \hyperref[nt:wZT0]{p.~\pageref*{nt:wZT0}} \\[6pt]
+$A_4$, $J_k$ & Weighted hyperbolic secant moment integrals in the semicircle Hilbert--Schmidt bound & \cref{sec:lindblad} & Def., \hyperref[nt:A4Jk]{p.~\pageref*{nt:A4Jk}} \\[6pt]
+$F_u^0$, $w_0$, $U$ & Zero-twist reference kernel, zero-twist weight $2u\tanh(u/2)$, and deep crossing scale in ten-site reversal & \cref{sec:obs_local} & Prop.~\ref*{prop:reversal}, \hyperref[nt:revaux]{p.~\pageref*{nt:revaux}} \\[6pt]
+$R_0(d)$ & Auxiliary zero-twist log-derivative $-\partial_U\log F_U^0(d)$ in ten-site reversal & \cref{sec:obs_local} & Prop.~\ref*{prop:reversal}, \hyperref[nt:R0d]{p.~\pageref*{nt:R0d}} \\[6pt]
+$P_{\mathrm{m2}}$, $B_{ij}$, $\delta$, $\eta$ & Real orthogonal projection onto discrete Fourier modes $\pm 2$, ten-site circulant Gram matrix, and perturbation shifts & \cref{sec:obs_local} & Def., \hyperref[nt:Pm2Bij]{p.~\pageref*{nt:Pm2Bij}} \\[6pt]
+$m_i$, $\epsilon$, $C$ & Supercritical site masses, coupling amplitude, and off-diagonal perturbation matrix & \cref{sec:obs_local} & Prop.~\ref*{prop:local}, \hyperref[prop:local]{p.~\pageref*{prop:local}} \\[6pt]
+$D_{\mathrm{m}}$, $f_{ij}(x)$, $A_{ij}(x)$, $A_{I_{\mathrm{blk}}I_{\mathrm{blk}}}$, $H_{\mathrm{sc}}$, $Z_{\mathrm{blk}}$ & Diagonal mass matrix $\operatorname{diag}(m_i)$, squared normalized kernel, coupling matrix, diagonal degenerate block, Schur complement, and effective block shift & \cref{sec:obs_local} & Def., \hyperref[nt:fijAij]{p.~\pageref*{nt:fijAij}} \\[6pt]
+$R_0$, $D_{\mathrm{Li}}$, $h_{\mathrm{P}}$, $f_L$, $\Omega$, $\sigma$, $q_j$, $m_*$, $F_a$, $b_{\mathrm{w}}$ & Ring radius, lithium kinetic constant, Planck constant, frequency unit, angular rotation rate, Gaussian width, dimensionless momenta, total well area, normalized test fraction, and compact well half-width & \cref{sec:spectroscopy} & Def., \hyperref[nt:li6]{p.~\pageref*{nt:li6}} \\[6pt]
+$V_i$, $A_i$, $H_{nn'}$ & Optical well potentials, integrated well areas $\int V_i\,dx/h_{\mathrm{P}}$, and dimensionless plane-wave Hamiltonian matrix & \cref{sec:spectroscopy} & Def., \hyperref[nt:specmat]{p.~\pageref*{nt:specmat}} \\[6pt]
+$p_{b_{\mathrm{w}}}(x)$ & Compactly supported $\cos^4$ optical well profile of half-width $b_{\mathrm{w}}$ & \cref{sec:spectroscopy} & Def., \hyperref[nt:pbw]{p.~\pageref*{nt:pbw}} \\
+\end{longtable}
+}
+
+\end{document}
